@@ -1,10 +1,11 @@
-"""Almost Normal Labs · Gráficas de desempeño de mori. (Mori Global v11) en modos Riso y Nocturno.
+"""Almost Normal Labs · Gráficas de desempeño de mori. (Mori v12 y Mori Global v11) en modos Riso y Nocturno.
 Uso:  py -3.14 mori_graficas.py            SVG + PNG (1600×900, para X/Twitter y el README), en español (es/) e inglés (en/)
       py -3.14 mori_graficas.py quick      solo SVG
 
 Regla de la marca aplicada a datos: todo es regular salvo una cosa → mori. es la única serie con color
 (ultramar); los modelos base van en tinta neutra y se distinguen por forma de marcador y etiqueta directa.
-Cifras: models/sota-v11/report-global-6continents.json y docs/PAPER_MORI_GLOBAL.md (repo almost-normal-labs/mori).
+Cifras v12 (gráficas 01 y 03): models/mori-v12/report_v12_vs_baselines_completo.json y docs/REPORT_MORI_V12.md.
+Cifras v11 (gráficas 02 y 04): models/sota-v11/report-global-6continents.json y docs/PAPER_MORI_GLOBAL.md (repo almost-normal-labs/mori).
 """
 import sys, math, base64
 from pathlib import Path
@@ -15,6 +16,21 @@ OUT = Path(__file__).parent.parent / 'kit' / '09-Mori' / 'graficas'
 W, H = 1600, 900
 LANG = 'es'
 EN = {
+    'MORI V12 · PRECISIÓN PROMEDIO': 'MORI V12 · AVERAGE PRECISION',
+    'Más AP que Perch, BirdNET+ y v11 en los 5 sitios': 'Higher AP than Perch, BirdNET+ and v11 on all 5 sites',
+    'Macro AP por especie (más es mejor). Cinco sitios nunca usados para entrenar, misma TTA para todos.':
+        'Per-species macro AP (higher is better). Five sites never used for training, same TTA for every model.',
+    'WABAD v4 · 5.48 h · especies con ≥3 ventanas · v9 Dual empata en AP media (0.538) y gana en 3 de 5 sitios':
+        'WABAD v4 · 5.48 h · species with ≥3 windows · v9 Dual ties on mean AP (0.538) and wins 3 of 5 sites',
+    'Nueva Caledonia · 7 spp.': 'New Caledonia · 7 spp.', 'Pantanal, Brasil · 41 spp.': 'Pantanal, Brazil · 41 spp.',
+    'Doñana, España · 19 spp.': 'Doñana, Spain · 19 spp.',
+    'Recall con 80 % de precisión': 'Recall at 80% precision',
+    'MORI V12 · 5 SITIOS NO VISTOS': 'MORI V12 · 5 UNSEEN SITES',
+    'Duplica el F1 por ventana de sus modelos base': 'Doubles the window F1 of its foundation models',
+    'Promedio en Oceanía, Sudamérica, Asia, Europa y África: 5.48 h, misma TTA de 3 vistas para todos.':
+        'Mean over Oceania, South America, Asia, Europe and Africa: 5.48 h, same 3-view TTA for all.',
+    'mori. v12 inductivo · inventa más especies que Perch 2.0 y que v9 Dual (8) · precisión por ventana 66 % vs 78 % de v9':
+        'mori. v12 inductive · invents more species than Perch 2.0 and v9 Dual (8) · window precision 66% vs 78% for v9',
     'Oceanía': 'Oceania', 'Sudamérica': 'South America', 'Europa': 'Europe', 'África': 'Africa', 'México': 'Mexico',
     'Nueva Caledonia · 18 spp.': 'New Caledonia · 18 spp.', 'Pantanal, Brasil · 91 spp.': 'Pantanal, Brazil · 91 spp.',
     'Doñana, España · 41 spp.': 'Doñana, Spain · 41 spp.', '4 sitios · 84 spp.': '4 sites · 84 spp.',
@@ -52,14 +68,14 @@ def t(s, *a, **k): return _t(EN.get(s, s) if LANG == 'en' else s, *a, **k)
 GRAY = {'riso': '#8F8AA6', 'nocturno': '#8C88A8'}
 
 # ------------------------------------------------------------------ datos (verificados contra el JSON del benchmark)
-MODELS = ['Perch 2.0', 'BirdNET+ V3.0', 'mori. v11']
-AP_SITES = [  # (sitio, detalle, Perch, BN3, Mori v11)
-    ('Oceanía', 'Nueva Caledonia · 18 spp.', .6136, .6929, .7088),
-    ('Sudamérica', 'Pantanal, Brasil · 91 spp.', .3629, .4702, .4831),
-    ('Asia', 'Cát Tiên, Vietnam · 59 spp.', .4066, .4504, .4856),
-    ('Europa', 'Doñana, España · 41 spp.', .2707, .2877, .3413),
-    ('África', 'Burkina Faso · 41 spp.', .4746, .4372, .4934),
-    ('México', '4 sitios · 84 spp.', .5939, .6650, .7015),
+MODELS = ['Perch 2.0', 'BirdNET+ V3.0', 'mori. v11', 'mori. v12']
+MORI = 3   # índice de la única serie con color
+AP_SITES = [  # (sitio, detalle, Perch, BN3, v11 Noisy-OR, v12 inductivo) · macro AP con ≥3 ventanas, TTA igual
+    ('Oceanía', 'Nueva Caledonia · 7 spp.', .6753, .7567, .7569, .7659),
+    ('Sudamérica', 'Pantanal, Brasil · 41 spp.', .3807, .4597, .4675, .4733),
+    ('Asia', 'Cát Tiên, Vietnam · 18 spp.', .4399, .4660, .4905, .5307),
+    ('Europa', 'Doñana, España · 19 spp.', .3574, .3436, .3731, .3947),
+    ('África', 'Burkina Faso · 11 spp.', .5386, .4707, .5203, .5403),
 ]
 SIZE_AP = [  # (nombre, MB, AP México 799, es_mori, posición de etiqueta)
     ('BirdNET 2.4', 50.0, .5003, False, 'r'),
@@ -68,10 +84,10 @@ SIZE_AP = [  # (nombre, MB, AP México 799, es_mori, posición de etiqueta)
     ('mori. móvil INT8', 71.1, .6937, True, 'r'),
     ('mori. v11 PC', 760, .7015, True, 'l'),
 ]
-SUMMARY = [  # (métrica, dirección, valores Perch/BN3/Mori jerárquico, formato)
-    ('F1 por ventana', 'más es mejor', (.2258, .3364, .3705), '{:.3f}'),
-    ('Recall por ventana', 'más es mejor', (.1851, .2820, .3253), '{:.1%}'),
-    ('Especies fantasma', 'menos es mejor', (71, 66, 55), '{:d}'),
+SUMMARY = [  # (métrica, dirección, valores Perch/BN3/v11/v12 inductivo, formato) · promedio de 5 sitios, TTA igual
+    ('F1 por ventana', 'más es mejor', (.2049, .1113, .1048, .4216), '{:.3f}'),
+    ('Recall con 80 % de precisión', 'más es mejor', (.0998, .1565, .1572, .2435), '{:.1%}'),
+    ('Especies fantasma', 'menos es mejor', (25, 33, 49, 36), '{:d}'),
 ]
 PACKS = [  # (nombre, detalle, MB, es_mori)
     ('mori. Europa', '633 especies', 34.04, True),
@@ -101,13 +117,16 @@ def marker(c, kind, x, y, s=1.0):
     if kind == 1:   # BirdNET+: cuadro
         h = 15 * s
         return f'<rect x="{x - h / 2:.1f}" y="{y - h / 2:.1f}" width="{h:.1f}" height="{h:.1f}" rx="2" fill="{g}"/>'
+    if kind == 2:   # v11: rombo hueco
+        h = 10 * s
+        return f'<path d="M{x:.1f} {y - h:.1f}L{x + h:.1f} {y:.1f}L{x:.1f} {y + h:.1f}L{x - h:.1f} {y:.1f}Z" fill="{c["bg"]}" stroke="{g}" stroke-width="3"/>'
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{13 * s:.1f}" fill="{c["p"]}" stroke="{c["bg"]}" stroke-width="2"/>'
 
 def legend(c, x, y):
     o, cx = '', x
     for k, name in enumerate(MODELS):
-        o += marker(c, k, cx + 10, y - 7, .9 if k == 2 else 1)
-        wt = 750 if k == 2 else 550
+        o += marker(c, k, cx + 10, y - 7, .9 if k == MORI else 1)
+        wt = 750 if k == MORI else 550
         o += t(name, cx + 30, y, 19, c['ink'], wt, 0)
         cx += 30 + len(name) * 10.2 + 36
     return o
@@ -122,24 +141,24 @@ def grid(c, x1, x2, y1, y2, ticks, sx, lab):
 
 # ------------------------------------------------------------------ 1 · AP por continente
 def chart_ap(c):
-    x0, x1, lo, hi = 420, 1440, .2, .8
+    x0, x1, lo, hi = 420, 1440, .3, .8
     sx = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)
-    top, step = 296, 70
-    yb = top + step * 6 - 22
-    b = legend(c, 920, 250)
-    b += grid(c, x0, x1, top - 30, yb, [.2, .3, .4, .5, .6, .7, .8], sx, lambda v: f'{v:.1f}')
-    for i, (name, det, p, bn, m) in enumerate(AP_SITES):
-        y = top + i * step + (12 if i == 5 else 0)
-        if i == 5:
-            b += f'<path d="M90 {y - 40}H{x1}" stroke="{c["ink"]}" stroke-opacity=".25" stroke-width="1" stroke-dasharray="4 6"/>'
+    top, step = 310, 80
+    yb = top + step * 5 - 30
+    b = legend(c, 700, 250)
+    b += grid(c, x0, x1, top - 30, yb, [.3, .4, .5, .6, .7, .8], sx, lambda v: f'{v:.1f}')
+    for i, (name, det, *vals) in enumerate(AP_SITES):
+        y = top + i * step
+        m = vals[MORI]
         b += t(name, 90, y + 1, 25, c['ink'], 750, -.3) + t(det, 90, y + 24, 15.5, c['ink'], 500, 0, op=.55)
-        lo_v = min(p, bn)
-        b += f'<path d="M{sx(lo_v):.1f} {y - 6}H{sx(m):.1f}" stroke="{c["ink"]}" stroke-opacity=".18" stroke-width="2"/>'
-        b += marker(c, 0, sx(p), y - 6) + marker(c, 1, sx(bn), y - 6) + marker(c, 2, sx(m), y - 6)
-        b += t(f'{m:.3f}', sx(m) + 24, y + 1, 20, c['ink'], 750, 0)
-    return frame(c, 'MORI GLOBAL V11 · PRECISIÓN PROMEDIO', 'Mejor AP que sus dos modelos base, en los 6 sitios',
-                 'Macro AP por especie (más es mejor), sin ajustes por sitio. Cinco sitios nunca usados para calibrar, más México.',
-                 b, 'WABAD v4 · 531 grabaciones · 10.9 h · 334 especie-sitio · México: v11 PC, protocolo adaptativo v9')
+        b += f'<path d="M{sx(min(vals)):.1f} {y - 6}H{sx(max(vals)):.1f}" stroke="{c["ink"]}" stroke-opacity=".18" stroke-width="2"/>'
+        for k, v in enumerate(vals):
+            if k != MORI: b += marker(c, k, sx(v), y - 6)
+        b += marker(c, MORI, sx(m), y - 6)
+        b += t(f'{m:.3f}', sx(max(vals)) + 24, y + 1, 20, c['ink'], 750, 0)
+    return frame(c, 'MORI V12 · PRECISIÓN PROMEDIO', 'Más AP que Perch, BirdNET+ y v11 en los 5 sitios',
+                 'Macro AP por especie (más es mejor). Cinco sitios nunca usados para entrenar, misma TTA para todos.',
+                 b, 'WABAD v4 · 5.48 h · especies con ≥3 ventanas · v9 Dual empata en AP media (0.538) y gana en 3 de 5 sitios')
 
 # ------------------------------------------------------------------ 2 · tamaño vs AP
 def chart_size(c):
@@ -164,7 +183,7 @@ def chart_size(c):
     b += t('Tamaño del modelo (escala logarítmica)', x1, y1 + 66, 16, c['ink'], 700, 0, 'end', op=.7)
     for name, mb, ap, mori, side in SIZE_AP:
         x, y = sx(mb), sy(ap)
-        b += marker(c, 2, x, y, 1.15 if 'móvil' in name else .85) if mori else \
+        b += marker(c, MORI, x, y, 1.15 if 'móvil' in name else .85) if mori else \
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{GRAY[c["key"]]}" stroke="{c["bg"]}" stroke-width="2"/>'
         dx = 26 if side == 'r' else -26
         anc = 'start' if side == 'r' else 'end'
@@ -181,17 +200,17 @@ def chart_summary(c):
         b += t(title, x, 292, 26, c['ink'], 780, -.3) + t(dirn, x, 318, 16, c['ink'], 550, .3, op=.55)
         mx = max(vals) * 1.12
         for k, (name, v) in enumerate(zip(MODELS, vals)):
-            y = 360 + k * 112
+            y = 356 + k * 92
             bw = v / mx * pw
-            col = c['p'] if k == 2 else GRAY[c['key']]
-            b += t(name, x, y, 18, c['ink'], 750 if k == 2 else 550, 0)
-            b += f'<rect x="{x}" y="{y + 14}" width="{bw:.1f}" height="40" rx="4" fill="{col}"/>'
-            b += f'<rect x="{x}" y="{y + 14}" width="6" height="40" fill="{col}"/>'
-            b += t(f.format(v), x + bw + 12, y + 43, 22, c['ink'], 780 if k == 2 else 550, 0)
+            col = c['p'] if k == MORI else GRAY[c['key']]
+            b += t(name, x, y, 18, c['ink'], 750 if k == MORI else 550, 0)
+            b += f'<rect x="{x}" y="{y + 12}" width="{bw:.1f}" height="36" rx="4" fill="{col}"/>'
+            b += f'<rect x="{x}" y="{y + 12}" width="6" height="36" fill="{col}"/>'
+            b += t(f.format(v), x + bw + 12, y + 38, 22, c['ink'], 780 if k == MORI else 550, 0)
         x += pw + gap + 20
-    return frame(c, 'MORI GLOBAL V11 · 5 SITIOS NO VISTOS', 'Encuentra más cantos, inventa menos especies en total',
-                 'Promedio en Oceanía, Sudamérica, Asia, Europa y África: 329 grabaciones, 247 especies silvestres.',
-                 b, 'mori. v11 preset Jerárquico · su precisión por ventana es menor (62.7 % vs 66–69 %) · en Europa BirdNET+ V3.0 tiene mejor F1')
+    return frame(c, 'MORI V12 · 5 SITIOS NO VISTOS', 'Duplica el F1 por ventana de sus modelos base',
+                 'Promedio en Oceanía, Sudamérica, Asia, Europa y África: 5.48 h, misma TTA de 3 vistas para todos.',
+                 b, 'mori. v12 inductivo · inventa más especies que Perch 2.0 y que v9 Dual (8) · precisión por ventana 66 % vs 78 % de v9')
 
 # ------------------------------------------------------------------ 4 · paquetes sin conexión
 def chart_packs(c):
