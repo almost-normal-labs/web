@@ -227,7 +227,7 @@ def build():
     descriptions = [
         'Lleva la asistencia, las calificaciones y los pagos de tus alumnos en un solo lugar.',
         'Una app para llevar tus finanzas personales con calma.',
-        'Identifica 11 377 especies por su canto. Sin conexión, ocupa entre 34 y 98 MB en tu teléfono. Código abierto con licencia Apache-2.0.',
+        'Identifica 11 377 especies por su canto. Sin conexión, mori. v1 Pocket ocupa de 35 a 182 MB y está listo para Android, iOS y Python. Código abierto con licencia Apache-2.0.',
     ]
     apps = ''.join(f"""<article class="app" id="{a['k']}">
  <div class="viz" style="--t:{color}" role="img" aria-label="{title}">{art}</div>

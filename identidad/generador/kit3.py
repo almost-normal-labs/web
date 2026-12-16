@@ -140,7 +140,7 @@ STUDIO = dict(
     about='Somos un estudio independiente en México. Hacemos aplicaciones pequeñas y serenas para el día a día, y publicamos investigación abierta y reproducible en IA, física y matemáticas.',
     products=[('hibi.', 'Educación', 'La gestión de tus clases, sin el ruido. Alumnos, asistencia, calificaciones y pagos en un solo lugar para docentes independientes.', 'usehibi.pages.dev'),
               ('zen.', 'Finanzas personales', 'Seguimiento del dinero claro y en calma.', ''),
-              ('mori.', 'Naturaleza y bioacústica', 'Escucha, identifica, documenta. 11 377 especies, funciona sin conexión y es 100 % Apache-2.0.', 'github.com/almost-normal-labs/mori')],
+              ('mori.', 'Naturaleza y bioacústica', 'Escucha, identifica, documenta. 11 377 especies, sin conexión con mori. v1 Pocket (182 MB). 100 % Apache-2.0.', 'github.com/almost-normal-labs/mori')],
 )
 
 # ------------------------------------------------------------------ plantillas
@@ -176,7 +176,7 @@ def T_all():
     def slide(c, body): return svg(rect(0, 0, 1600, 900, c['bg']) + body, 1600, 900)
     lk, _ = lockup(R, 72, 66, 46)
     T['presentacion/01-Portada'] = slide(R, lk + t('INVESTIGACIÓN ABIERTA  /  01', 76, 340, 18, R['ink'], 750, 2.4)
-        + t('Mori v12', 70, 470, 96, R['ink'], 790, -3) + t('Escuchar el planeta', 70, 572, 96, R['ink'], 790, -3, op=.55)
+        + t('mori. v1', 70, 470, 96, R['ink'], 790, -3) + t('Escuchar el planeta', 70, 572, 96, R['ink'], 790, -3, op=.55)
         + t('[Nombre]  /  [Fecha]', 76, 800, 28, R['ink'], 500) + pat(R, 980, 0, 620, 900))
     T['presentacion/02-Seccion'] = svg(pat(R, 0, 0, 1600, 900, 'campo', seed=2) + rect(72, 560, 760, 260, R['bg'])
         + t('02', 112, 640, 28, R['ink'], 750) + t('Resultados', 108, 760, 104, R['ink'], 790, -3), 1600, 900)
@@ -184,11 +184,11 @@ def T_all():
         + ''.join(t(f'{i + 1:02}', 76, 300 + i * 150, 20, R['p'], 800) + t(a, 140, 300 + i * 150, 34, R['ink'], 650)
                   + t(b, 140, 344 + i * 150, 22, R['ink'], 500, op=.75) for i, (a, b) in enumerate([
                       ('Mejor en cinco sitios nuevos', 'Supera a Perch 2.0 y a BirdNET+ V3.0 en AP macro y F1 por ventana.'),
-                      ('Una red de 2 MB', 'Aprende a combinar los modelos base sin cambiarlos.'),
+                      ('Una red de 2 MB', 'Combina los modelos base sin cambiarlos. Sin conexión: mori. v1 Pocket, 182 MB.'),
                       ('Encuentra más cantos', 'Duplica el F1 por ventana de sus modelos base.')]))
         + pat(R, 1180, 0, 420, 900, 'linea'))
     T['presentacion/04-Cifra'] = svg(rect(0, 0, 1600, 900, N['bg']) + pat(N, 0, 640, 1600, 260)
-        + t('11 377', 72, 420, 260, N['ink'], 800, -9) + t('especies reconocidas, sin conexión', 80, 510, 40, N['ink'], 600, op=.8)
+        + t('11 377', 72, 420, 260, N['ink'], 800, -9) + t('especies, sin conexión, en 182 MB', 80, 510, 40, N['ink'], 600, op=.8)
         + lockup(N, 72, 66, 40)[0], 1600, 900)
     lv, _, _ = lockup_v(N, 800, 300, 200)
     T['presentacion/05-Cierre'] = svg(rect(0, 0, 1600, 900, N['bg']) + lv + t('Gracias.', 800, 700, 44, N['ink'], 700, anchor='middle')
@@ -222,9 +222,9 @@ def T_all():
         T[f'redes/Publicacion-{c["key"]}'] = svg(rect(0, 0, 1080, 1080, c['s'] if not c['dark'] else c['bg'])
             + lines('Casi normal|también se|puede medir.', 64, 190, 112, on(c, c['s']) if not c['dark'] else c['ink'], 800, 1.0)
             + pat(c, 0, 640, 1080, 440) + rect(64, 940, lw + 56, 86, c['bg']) + lockup(c, 92, 960, 46)[0], 1080, 1080)
-    car = [('1/3', 'Mori v12', 'Un detector de especies|por su canto, abierto|y sin conexión.'),
+    car = [('1/3', 'mori. v1', 'Un detector de especies|por su canto, abierto,|con una red de 2 MB.'),
            ('2/3', '5 de 5', 'sitios nunca vistos donde|supera a sus modelos base.'),
-           ('3/3', '2 MB', 'Lo que pesa su red nueva.|Desliza para descargar.')]
+           ('3/3', '182 MB', 'mori. v1 Pocket: 11 377|especies, sin conexión.')]
     for i, (n, big, small) in enumerate(car):
         c = RISO
         T[f'redes/Carrusel-{i + 1}'] = svg(rect(0, 0, 1080, 1080, c['bg']) + pat(c, 0, 0, 1080, 380, seed=i)
@@ -468,7 +468,7 @@ def manual(T):
         x = 48 + j * 184
         b += tile(x, 100, 170, 170, WHITE, ink) + icon_at(j, x + 55, 135, 60, R['p']) + t(n, x + 85, 245, 15, ink, 650, anchor='middle')
     b += t('VOZ', 48, 340, 13, ink, 750, 2) + lines('Empieza por la conclusión. Usa verbos concretos|y deja las cifras cerca de lo que describen.|Di lo que no sabemos todavía.', 48, 376, 22, ink, 600)
-    b += t('ASÍ SÍ', 640, 340, 13, ink, 750, 2) + lines('«mori. reconoce 11 377 especies sin conexión.»|«Superó a los modelos base en 6 de 6 continentes.»', 640, 376, 18, ink)
+    b += t('ASÍ SÍ', 640, 340, 13, ink, 750, 2) + lines('«mori. reconoce 11 377 especies sin conexión.»|«mori. v1 supera a sus modelos base en 5 de 5 sitios nuevos.»', 640, 376, 18, ink)
     b += t('ASÍ NO', 640, 470, 13, ink, 750, 2) + lines('«La IA más revolucionaria para la naturaleza.»|«Soluciones disruptivas de última generación.»', 640, 506, 18, ink, op=.6)
     b += pat(R, 48, 560, 1104, 160, 'linea', 10)
     P.append(page(R, 11, 'Íconos y voz', b, TOT))
@@ -564,11 +564,12 @@ Small, calm apps for everyday life, and open, reproducible AI, physics and mathe
 | :--- | :--- | :--- |
 | **`hibi.`** | Education | *Teaching, day by day.* Students, attendance, grades and payments for independent teachers. [usehibi.pages.dev](https://usehibi.pages.dev/) |
 | **`zen.`** | Personal finance | Calm, clear money tracking. |
-| **`mori.`** | Nature & bioacoustics | *Listen. Identify. Document.* `11,377` global taxa, offline-first, 100% Apache-2.0. [Repository](https://github.com/almost-normal-labs/mori) |
+| **`mori.`** | Nature & bioacoustics | *Listen. Identify. Document.* `11,377` global taxa, offline with `mori. v1 Pocket` (`182 MB`), 100% Apache-2.0. [Repository](https://github.com/almost-normal-labs/mori) |
 
 ### Open science
 
-- **Mori v12** — Learned `2 MB` expert-gated head over two open foundation models (`Perch 2.0 + BirdNET+ V3.0`), evaluated on 5 unseen sites across 5 continents with equal TTA: best window F1 on 5/5 sites (`Apache-2.0`).
+- **mori. v1** — Learned `2 MB` expert-gated head over two open foundation models (`Perch 2.0 + BirdNET+ V3.0`), evaluated on 5 unseen sites across 5 continents with equal TTA: best window F1 on 5/5 sites (`Apache-2.0`).
+- **mori. v1 Pocket** — The same stack offline as quantized ONNX (`INT8/FP16`, no PyTorch): `11,377` species in `182 MB` (Global Dual), ready for ONNX Runtime Mobile and Python.
 - **DK-PINN (PM₂.₅ optical physics)** — Complementary-kernel Mie-scattering deconvolution breaking the rank-1 submicron aliasing barrier in low-cost air-quality sensors.
 - **Formal mathematics (Lean 4)** — Machine-verified supercongruences conjectured by Peter Bala. [bala-supercongruences](https://github.com/erickxsan/bala-supercongruences)
 

@@ -25,16 +25,16 @@ APPS = [
          body='Una app para llevar tus finanzas personales con calma. Todavía no sale.',
          link=None, bg='var(--s)', fg='#17123F', ac='#FFFFFF'),
     dict(k='mori', name='mori.', area='Naturaleza y bioacústica', lead='Escucha, identifica, documenta.',
-         body='Reconoce 11 377 especies por su canto, también sin conexión en el teléfono. Código abierto con licencia Apache-2.0.',
+         body='Reconoce 11 377 especies por su canto. Sin conexión con mori. v1 Pocket (182 MB, listo para Android, iOS y Python). Código abierto con licencia Apache-2.0.',
          link=('Ver el código', 'https://github.com/almost-normal-labs/mori'), bg='var(--ink)', fg='var(--bg)', ac='var(--p)'),
 ]
 RES = [
-    ('Bioacústica', 'Mori v12', 'Dos modelos base abiertos, Perch 2.0 y BirdNET+ V3.0, unidos por una red aprendida de 2 MB. Evaluado en cinco sitios nunca vistos, uno por continente.', ('Código y artículo', 'https://github.com/almost-normal-labs/mori')),
+    ('Bioacústica', 'mori. v1', 'Dos modelos base abiertos, Perch 2.0 y BirdNET+ V3.0, unidos por una red aprendida de 2 MB. Evaluado en cinco sitios nunca vistos, uno por continente. Sin conexión: mori. v1 Pocket, 182 MB.', ('Código y artículo', 'https://github.com/almost-normal-labs/mori')),
     ('Calidad del aire', 'DK-PINN · PM₂.₅', 'Física óptica para sensores de bajo costo: una deconvolución de dispersión de Mie que separa partículas submicrónicas que estos sensores suelen confundir.', None),
     ('Matemáticas', 'Supercongruencias de Bala', 'Demostraciones verificadas por máquina en Lean 4 de congruencias conjeturadas por Peter Bala, incluido un contraejemplo a una afirmación publicada.', ('Repositorio', 'https://github.com/erickxsan/bala-supercongruences')),
 ]
-FIGS = [('11 377', 'especies que mori reconoce por su canto'), ('6 de 6', 'continentes habitados en la evaluación, sin fuga de datos'),
-        ('34–98 MB', 'lo que pesa mori sin conexión en el teléfono'), ('3', 'teoremas del artículo de Bala, verificados en Lean 4')]
+FIGS = [('11 377', 'especies que mori reconoce por su canto'), ('5 de 5', 'sitios nunca vistos, en cinco continentes, donde mori. v1 supera a sus modelos base'),
+        ('35–182 MB', 'lo que pesa mori. v1 Pocket sin conexión, según la región'), ('3', 'teoremas del artículo de Bala, verificados en Lean 4')]
 PRIN = [('Calma antes que ruido', 'Apps que te ayudan a terminar y salir. Sin notificaciones de más.'),
         ('Abierto por defecto', 'Código, modelos y datos con licencias abiertas siempre que se pueda.'),
         ('Medido, no supuesto', 'Publicamos cifras y métodos, también lo que no funcionó.'),

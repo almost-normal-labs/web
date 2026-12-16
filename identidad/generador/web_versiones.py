@@ -672,7 +672,7 @@ footer .row{display:flex;justify-content:space-between;align-items:end;gap:20px;
     fichas = ''.join(f'''<article class="ficha" style="--rot:{r}deg"><div class="top">{pat_v(v, seed, 600, 180)}</div><div class="b"><p class="eyebrow">{tag}</p>
  <h3>{esc(title)}</h3><p>{esc(body)}</p>{f'<a href="{l[1]}" rel="noopener">{l[0]} →</a>' if l else ''}</div></article>'''
                      for (tag, title, body, l, seed), r, v in zip(RESEARCH, [-2.5, 1.5, -1], ['campo', 'linea', 'grabado']))
-    SELLO = ['especies · por su canto · ', 'continentes · sin fuga de datos · ', 'en tu teléfono · sin conexión · ', 'teoremas · verificados en lean 4 · ']
+    SELLO = ['especies · por su canto · ', 'sitios nuevos · cinco continentes · ', 'mori. v1 pocket · sin conexión · ', 'teoremas · verificados en lean 4 · ']
     sellos = ''
     for i, ((n, d), ring) in enumerate(zip(STATS, SELLO)):
         num = n.split(' ')[0]

@@ -12,11 +12,12 @@ Small, calm apps for everyday life, and open, reproducible AI, physics and mathe
 | :--- | :--- | :--- |
 | **`hibi.`** | Education | *Teaching, day by day.* Students, attendance, grades and payments for independent teachers. [usehibi.pages.dev](https://usehibi.pages.dev/) |
 | **`zen.`** | Personal finance | Calm, clear money tracking. |
-| **`mori.`** | Nature & bioacoustics | *Listen. Identify. Document.* `11,377` global taxa, offline-first, 100% Apache-2.0. [Repository](https://github.com/almost-normal-labs/mori) |
+| **`mori.`** | Nature & bioacoustics | *Listen. Identify. Document.* `11,377` global taxa, offline with `mori. v1 Pocket` (`182 MB`), 100% Apache-2.0. [Repository](https://github.com/almost-normal-labs/mori) |
 
 ### Open science
 
-- **Mori v12** — Learned `2 MB` expert-gated head over two open foundation models (`Perch 2.0 + BirdNET+ V3.0`), evaluated on 5 unseen sites across 5 continents with equal TTA: best window F1 on 5/5 sites (`Apache-2.0`).
+- **mori. v1** — Learned `2 MB` expert-gated head over two open foundation models (`Perch 2.0 + BirdNET+ V3.0`), evaluated on 5 unseen sites across 5 continents with equal TTA: best window F1 on 5/5 sites (`Apache-2.0`).
+- **mori. v1 Pocket** — The same stack offline as quantized ONNX (`INT8/FP16`, no PyTorch): `11,377` species in `182 MB` (Global Dual), ready for ONNX Runtime Mobile and Python.
 - **DK-PINN (PM₂.₅ optical physics)** — Complementary-kernel Mie-scattering deconvolution breaking the rank-1 submicron aliasing barrier in low-cost air-quality sensors.
 - **Formal mathematics (Lean 4)** — Machine-verified supercongruences conjectured by Peter Bala. [bala-supercongruences](https://github.com/erickxsan/bala-supercongruences)
 
