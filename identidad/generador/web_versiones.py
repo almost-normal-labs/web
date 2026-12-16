@@ -696,7 +696,7 @@ footer .row{display:flex;justify-content:space-between;align-items:end;gap:20px;
  <div class="stk c1" aria-hidden="true">hecho en<br>México</div>
  <div class="stk c2" aria-hidden="true">ciencia abierta</div>
  <div class="stk c3" aria-hidden="true">sin<br>conexión</div>
- <div class="stk c4" aria-hidden="true">≈ v11</div>
+ <div class="stk c4" aria-hidden="true">≈ v12</div>
  <h1 class="mega">{ink2('span', 'Casi', '', ' style="display:grid"')}{ink2('span', 'normal.', '', ' style="display:grid"')}<span style="position:absolute;left:-9999px">Almost Normal Labs: casi normal.</span></h1>
  <div class="pfoot"><p>Estudio independiente en México. Apps tranquilas para el día a día e investigación abierta en IA, física y matemáticas.</p>
   <div class="meta">Almost Normal Labs<br>Impreso en dos tintas<br>2026</div></div>

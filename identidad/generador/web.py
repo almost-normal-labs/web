@@ -69,7 +69,7 @@ PRODUCTS = [
 STATS = [('11 377', 'especies que mori reconoce por su canto'), ('6 / 6', 'continentes donde supera a los modelos base'),
          ('34–98 MB', 'lo que pesa sin conexión en el teléfono'), ('3', 'teoremas demostrados y verificados en Lean 4')]
 RESEARCH = [
-    ('Bioacústica', 'Mori Global v11', 'Dos modelos base abiertos (Perch 2.0 y BirdNET+ V3.0) unidos por una fusión calibrada de menos de 1 KB. Evaluado sin fuga de datos en los seis continentes habitados.', ('Código y artículo', 'https://github.com/almost-normal-labs/mori'), 0),
+    ('Bioacústica', 'Mori v12', 'Dos modelos base abiertos (Perch 2.0 y BirdNET+ V3.0) unidos por una red aprendida de 2 MB. Evaluado en cinco sitios nunca vistos, uno por continente.', ('Código y artículo', 'https://github.com/almost-normal-labs/mori'), 0),
     ('Atmósfera', 'DK-PINN · PM₂.₅', 'Física óptica para sensores de calidad del aire de bajo costo: una deconvolución de dispersión de Mie con núcleos complementarios que separa partículas submicrónicas que estos sensores suelen confundir.', None, 2),
     ('Matemáticas', 'Supercongruencias de Bala', 'Demostraciones verificadas por máquina en Lean 4 de congruencias conjeturadas por Peter Bala (OEIS A363983, A363984, A372214 y más), incluido un contraejemplo a una afirmación publicada.', ('Repositorio', 'https://github.com/erickxsan/bala-supercongruences'), 4),
 ]

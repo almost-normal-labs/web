@@ -16,7 +16,7 @@ Small, calm apps for everyday life, and open, reproducible AI, physics and mathe
 
 ### Open science
 
-- **Mori Global v11** — Dual-foundation (`Perch 2.0 + BirdNET+ V3.0`) calibrated Noisy-OR & hierarchical bioacoustic detector, evaluated zero-shot across 6 continents, with `34–98 MB` offline mobile packs (`Apache-2.0`).
+- **Mori v12** — Learned `2 MB` expert-gated head over two open foundation models (`Perch 2.0 + BirdNET+ V3.0`), evaluated on 5 unseen sites across 5 continents with equal TTA: best window F1 on 5/5 sites (`Apache-2.0`).
 - **DK-PINN (PM₂.₅ optical physics)** — Complementary-kernel Mie-scattering deconvolution breaking the rank-1 submicron aliasing barrier in low-cost air-quality sensors.
 - **Formal mathematics (Lean 4)** — Machine-verified supercongruences conjectured by Peter Bala. [bala-supercongruences](https://github.com/erickxsan/bala-supercongruences)
 

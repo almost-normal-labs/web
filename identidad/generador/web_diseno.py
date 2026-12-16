@@ -29,7 +29,7 @@ APPS = [
          link=('Ver el código', 'https://github.com/almost-normal-labs/mori'), bg='var(--ink)', fg='var(--bg)', ac='var(--p)'),
 ]
 RES = [
-    ('Bioacústica', 'Mori Global v11', 'Dos modelos base abiertos, Perch 2.0 y BirdNET+ V3.0, unidos por una fusión calibrada de menos de 1 KB. Evaluado sin fuga de datos en los seis continentes habitados.', ('Código y artículo', 'https://github.com/almost-normal-labs/mori')),
+    ('Bioacústica', 'Mori v12', 'Dos modelos base abiertos, Perch 2.0 y BirdNET+ V3.0, unidos por una red aprendida de 2 MB. Evaluado en cinco sitios nunca vistos, uno por continente.', ('Código y artículo', 'https://github.com/almost-normal-labs/mori')),
     ('Calidad del aire', 'DK-PINN · PM₂.₅', 'Física óptica para sensores de bajo costo: una deconvolución de dispersión de Mie que separa partículas submicrónicas que estos sensores suelen confundir.', None),
     ('Matemáticas', 'Supercongruencias de Bala', 'Demostraciones verificadas por máquina en Lean 4 de congruencias conjeturadas por Peter Bala, incluido un contraejemplo a una afirmación publicada.', ('Repositorio', 'https://github.com/erickxsan/bala-supercongruences')),
 ]
