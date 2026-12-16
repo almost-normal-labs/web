@@ -1,0 +1,6 @@
+Adobe: importa paleta.gpl o copia los HEX de paleta.json.
+Papel: #F5F1E8  RGB (245, 241, 232)  CMYK aprox. (0, 2, 5, 4)
+Tinta: #17123F  RGB (23, 18, 63)  CMYK aprox. (63, 71, 0, 75)
+Ultramar: #2F4BFF  RGB (47, 75, 255)  CMYK aprox. (82, 71, 0, 0)
+Rosa riso: #FF5AA8  RGB (255, 90, 168)  CMYK aprox. (0, 65, 34, 0)
+Amarillo: #FFD23F  RGB (255, 210, 63)  CMYK aprox. (0, 18, 75, 0)

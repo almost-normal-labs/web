@@ -1,0 +1,32 @@
+{
+  "principal": {
+    "papel": "#F5F1E8",
+    "tinta": "#17123F",
+    "primario": "#2F4BFF",
+    "secundario": "#FF5AA8",
+    "acento": "#FFD23F"
+  },
+  "nombres": {
+    "papel": "Papel",
+    "tinta": "Tinta",
+    "primario": "Ultramar",
+    "secundario": "Rosa riso",
+    "acento": "Amarillo"
+  },
+  "alternativas": {
+    "Mandarina": {
+      "papel": "#F7F2EA",
+      "tinta": "#0F1B3D",
+      "primario": "#1D4DFF",
+      "secundario": "#FF7A2F",
+      "acento": "#B9F35A"
+    },
+    "Nocturno": {
+      "papel": "#14123A",
+      "tinta": "#F3F0FF",
+      "primario": "#5468FF",
+      "secundario": "#FF5C93",
+      "acento": "#F5E65B"
+    }
+  }
+}

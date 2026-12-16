@@ -1,0 +1,6 @@
+__pycache__/
+.wrangler/
+identidad/generador/_previa/
+identidad/generador/_kits-anteriores/
+*.zip
+publicar/

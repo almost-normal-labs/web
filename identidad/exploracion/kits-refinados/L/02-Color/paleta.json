@@ -1,0 +1,32 @@
+{
+  "principal": {
+    "papel": "#FFF4EA",
+    "tinta": "#2B0A1E",
+    "primario": "#E2007A",
+    "secundario": "#FFC23A",
+    "acento": "#FF5A2C"
+  },
+  "nombres": {
+    "papel": "Algodón",
+    "tinta": "Tinta",
+    "primario": "Rosa mexicano",
+    "secundario": "Cempasúchil",
+    "acento": "Mandarina"
+  },
+  "alternativas": {
+    "Jacaranda": {
+      "papel": "#F7F3FC",
+      "tinta": "#1F0F3A",
+      "primario": "#7442E0",
+      "secundario": "#FFB1D6",
+      "acento": "#FF6A3D"
+    },
+    "Buganvilia": {
+      "papel": "#FFF6EE",
+      "tinta": "#2A0B19",
+      "primario": "#B8135A",
+      "secundario": "#2FC7B0",
+      "acento": "#FFCE3A"
+    }
+  }
+}

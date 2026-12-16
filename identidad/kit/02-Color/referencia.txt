@@ -1,0 +1,17 @@
+Riso
+  Papel                #F5F1E8  RGB (245, 241, 232)  CMYK aprox. (0, 2, 5, 4)
+  Tinta                #17123F  RGB (23, 18, 63)  CMYK aprox. (63, 71, 0, 75)
+  Ultramar             #2F4BFF  RGB (47, 75, 255)  CMYK aprox. (82, 71, 0, 0)
+  Rosa riso            #FF5AA8  RGB (255, 90, 168)  CMYK aprox. (0, 65, 34, 0)
+  Amarillo             #FFD23F  RGB (255, 210, 63)  CMYK aprox. (0, 18, 75, 0)
+  Cruce                #2F1AA8  RGB (47, 26, 168)  CMYK aprox. (72, 85, 0, 34)
+
+Nocturno
+  Noche                #14123A  RGB (20, 18, 58)  CMYK aprox. (66, 69, 0, 77)
+  Luz                  #F3F0FF  RGB (243, 240, 255)  CMYK aprox. (5, 6, 0, 0)
+  Ultramar eléctrico   #5468FF  RGB (84, 104, 255)  CMYK aprox. (67, 59, 0, 0)
+  Rosa neón            #FF5C93  RGB (255, 92, 147)  CMYK aprox. (0, 64, 42, 0)
+  Amarillo luna        #F5E65B  RGB (245, 230, 91)  CMYK aprox. (0, 6, 63, 4)
+  Cruce                #FF9EFF  RGB (255, 158, 255)  CMYK aprox. (0, 38, 0, 0)
+
+Impresión en risografía: tinta 1 = Medium Blue o Blue; tinta 2 = Fluorescent Pink. El cruce sale solo al encimar.

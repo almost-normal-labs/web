@@ -1,0 +1,25 @@
+:root {
+  --anl-papel: #F5F1E8;
+  --anl-tinta: #17123F;
+  --anl-primario: #2F4BFF;
+  --anl-secundario: #FF5AA8;
+  --anl-acento: #FFD23F;
+}
+
+/* Mandarina */
+[data-paleta="mandarina"] {
+  --anl-papel: #F7F2EA;
+  --anl-tinta: #0F1B3D;
+  --anl-primario: #1D4DFF;
+  --anl-secundario: #FF7A2F;
+  --anl-acento: #B9F35A;
+}
+
+/* Nocturno */
+[data-paleta="nocturno"] {
+  --anl-papel: #14123A;
+  --anl-tinta: #F3F0FF;
+  --anl-primario: #5468FF;
+  --anl-secundario: #FF5C93;
+  --anl-acento: #F5E65B;
+}

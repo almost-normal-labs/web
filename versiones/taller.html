@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-MX" class="taller" data-modo="riso">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Almost Normal Labs · Aplicaciones y ciencia abierta</title>
+  <meta name="description" content="Estudio independiente en México. Creamos aplicaciones para la vida diaria e investigamos en inteligencia artificial, física y matemáticas.">
+  <link rel="icon" href="recursos/favicon.svg">
+  <link rel="preload" href="recursos/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="recursos/variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="versiones.css">
+  <script>
+    try { const r = document.documentElement
+      r.dataset.modo = localStorage.getItem('anl-' + r.className) || r.dataset.modo } catch {}
+  </script>
+</head>
+<body id="inicio">
+  <svg class="simbolos" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="externo" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="abajo" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+  </svg>
+  <header>
+    <a class="firma" href="#inicio"><img src="recursos/firma-riso.svg" alt="Almost Normal Labs"><img src="recursos/firma-nocturno.svg" alt="Almost Normal Labs"></a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#aplicaciones">Aplicaciones</a>
+      <a href="#investigacion">Investigación</a>
+      <a href="#estudio">Estudio</a>
+    </nav>
+    <div class="acciones">
+      <a href="https://github.com/almost-normal-labs">GitHub <svg aria-hidden="true"><use href="#externo"/></svg></a>
+      <button id="pausa" aria-label="Pausar animaciones" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8z"/></svg>
+      </button>
+      <button id="modo" aria-label="Modo nocturno" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button id="abrir" aria-controls="menu" aria-expanded="false" aria-label="Menú" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="portada">
+      <div class="texto"><p class="etiqueta">Estudio independiente en México</p>
+        <h1>Herramientas<br> tranquilas para<br> la vida diaria.<br><span>Ciencia<br> abierta para el<br> mundo real.</span></h1>
+        <a class="explorar" href="#aplicaciones">Explorar proyectos <svg aria-hidden="true"><use href="#abajo"/></svg></a>
+      </div>
+      <div class="cartel">
+        <div class="mosaico" aria-hidden="true">
+          <div class="pieza flor"><canvas></canvas></div>
+          <div class="pieza signo"><img src="recursos/simbolo-riso.svg" alt=""></div>
+          <div class="pieza orbital"><canvas></canvas></div>
+          <div class="pieza pliegue"><canvas></canvas></div>
+        </div>
+        <button id="mezclar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Recombinar</button>
+      </div>
+    </div>
+    <section id="aplicaciones">
+      <h2>Aplicaciones</h2>
+      <div class="tarjetas">
+        <article>
+          <div class="arte hibi" aria-hidden="true"><img src="recursos/hibi.webp" alt=""></div>
+          <h3>hibi<span>.</span></h3>
+          <p>Gestiona tus clases como profesor independiente. Lleva el registro de alumnos, asistencia, calificaciones y pagos.</p>
+          <a href="https://usehibi.pages.dev/">Visitar hibi. <svg aria-hidden="true"><use href="#externo"/></svg></a>
+        </article>
+        <article>
+          <div class="arte zen" aria-hidden="true"><img src="recursos/zen.webp" alt=""></div>
+          <h3>zen<span>.</span></h3>
+          <p>Un espacio para llevar tus finanzas personales con calma.</p>
+          <small>Próximamente</small>
+        </article>
+        <article>
+          <div class="arte mori" aria-hidden="true"><img src="recursos/mori.webp" alt=""></div>
+          <h3>mori<span>.</span></h3>
+          <p>Identifica 11&nbsp;377 especies por su canto desde tu teléfono, incluso sin conexión. Código abierto con licencia Apache-2.0.</p>
+          <a href="https://github.com/almost-normal-labs/mori">Ver en GitHub <svg aria-hidden="true"><use href="#externo"/></svg></a>
+        </article>
+      </div>
+    </section>
+    <section id="investigacion">
+      <h2>Investigación abierta</h2>
+      <div class="linea"><canvas class="mini" aria-hidden="true"></canvas>
+        <img src="recursos/Bioacústica.svg" alt=""><h3>Bioacústica</h3>
+        <p>Mori Global v11 aplica inteligencia artificial al reconocimiento de especies por su canto.</p>
+        <a href="https://github.com/almost-normal-labs/mori">Ver mori. <svg aria-hidden="true"><use href="#externo"/></svg></a>
+      </div>
+      <div class="linea"><canvas class="mini" aria-hidden="true"></canvas>
+        <img src="recursos/Atmósfera.svg" alt=""><h3>Calidad del aire</h3>
+        <p>Estudiamos cómo medir la concentración de partículas finas (PM₂.₅) con sensores de bajo costo.</p>
+      </div>
+      <div class="linea"><canvas class="mini" aria-hidden="true"></canvas>
+        <img src="recursos/Matemáticas.svg" alt=""><h3>Matemáticas</h3>
+        <p>Verificamos en Lean 4 las demostraciones de las supercongruencias de Bala.</p>
+        <a href="https://github.com/erickxsan/bala-supercongruences">Ver en GitHub <svg aria-hidden="true"><use href="#externo"/></svg></a>
+      </div>
+    </section>
+    <section id="estudio">
+      <h2>El estudio</h2>
+      <div><p>Somos Almost Normal Labs, un estudio independiente en México. Creamos pequeñas aplicaciones para el día a día y hacemos investigación abierta en inteligencia artificial, física y matemáticas.</p>
+      <a href="https://github.com/almost-normal-labs">Conoce nuestro trabajo en GitHub <svg aria-hidden="true"><use href="#externo"/></svg></a></div>
+    </section>
+  </main>
+  <div class="patron" aria-hidden="true"></div>
+  <footer>Almost Normal Labs <a href="#inicio">Volver arriba <svg aria-hidden="true"><use href="#abajo"/></svg></a></footer>
+  <script src="interfaz.js"></script>
+  <script src="graficos.js"></script>
+</body>
+</html>
+

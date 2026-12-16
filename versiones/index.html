@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="es-MX" data-modo="riso">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Almost Normal Labs · Tres propuestas</title>
+<link rel="icon" href="recursos/favicon.svg">
+<link rel="stylesheet" href="recursos/variables.css">
+<link rel="stylesheet" href="base.css">
+<style>
+body{width:min(92%,1600px)}
+h1{font-size:clamp(42px,6vw,100px);margin:55px 0 40px}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;padding-bottom:60px}
+main a{display:block;min-width:0}
+main img{width:100%;border-radius:12px;border:1px solid var(--borde);display:block;margin-bottom:22px;transition:transform .35s}
+main a:hover img{transform:translateY(-6px)}
+h2{font-size:clamp(28px,2.6vw,46px);margin-bottom:12px}
+main p{font-size:17px;max-width:34ch;color:var(--anl-tinta);font-weight:500}
+h2:after{content:'↗';float:right;color:var(--azul);font-size:.8em}
+dialog{padding:0;margin:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#f5f1e8;color:#17123f}
+dialog[open]{display:grid;grid-template-rows:auto 1fr}
+dialog div{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-bottom:1px solid #17123f33}
+dialog button{font:650 15px Albert,sans-serif;border-radius:30px;width:auto;height:auto;padding:8px 16px}
+dialog button[aria-pressed=true]{background:#17123f;color:#fff}
+dialog button:last-child{position:absolute;right:12px;border:none;font-size:22px}
+iframe{width:100%;height:100%;border:0}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:42px}main p{max-width:none}header a:last-child{font-size:13px}.firma{width:50%}}
+@media(max-width:520px){dialog div{gap:3px;justify-content:start}dialog button{font-size:12px;padding:8px}dialog button:last-child{right:2px}h1{margin:35px 0}}
+@media(prefers-reduced-motion:reduce){main img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<a class="firma" href="index.html"><img src="recursos/firma-riso.svg" alt="Almost Normal Labs"><img src="recursos/firma-nocturno.svg" alt=""></a>
+<a href="../sitio/index.html">Versión inicial ↗</a>
+</header>
+<h1>Tres versiones <span>de ANL.</span></h1>
+<main>
+<a href="tinta.html"><img src="recursos/tinta.webp" alt=""><h2>Doble tinta</h2><p>Mueve el puntero sobre el paisaje para alterar el cruce de las ondas.</p></a>
+<a href="frecuencias.html"><img src="recursos/frecuencias.webp" alt=""><h2>Frecuencias</h2><p>Alterna entre ondas, partículas y órbitas. Explora cómo responden al movimiento.</p></a>
+<a href="taller.html"><img src="recursos/taller.webp" alt=""><h2>Taller</h2><p>Recombina las cuatro piezas del cartel y descubre nuevas composiciones.</p></a>
+</main>
+<dialog aria-label="Comparar propuestas">
+<div><button>Doble tinta</button><button>Frecuencias</button><button>Taller</button><button aria-label="Cerrar">×</button></div>
+<iframe title="Sitio de Almost Normal Labs"></iframe>
+</dialog>
+<script>
+const panel=document.querySelector('dialog')
+const marco=panel.querySelector('iframe')
+const botones=panel.querySelectorAll('button')
+const enlaces=document.querySelectorAll('main a')
+function abrir(i){
+  marco.src=enlaces[i].href
+  if(!panel.open) panel.showModal()
+  botones.forEach((b,j)=>{if(j<3)b.setAttribute('aria-pressed',i===j)})
+  botones[i].focus()
+}
+enlaces.forEach((a,i)=>{
+  a.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||!panel.showModal)return
+    e.preventDefault()
+    abrir(i)
+  }
+  botones[i].onclick=()=>abrir(i)
+})
+botones[3].onclick=()=>panel.close()
+panel.onclose=()=>marco.removeAttribute('src')
+</script>
+</body>
+</html>

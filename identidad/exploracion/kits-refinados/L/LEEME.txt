@@ -1,0 +1,11 @@
+Almost Normal Labs · L Sello
+
+01-Marca      firma horizontal, vertical y símbolo en 5 versiones (SVG + PNG)
+02-Color      paleta principal y alternativas (JSON, CSS, GPL)
+03-Graficos   patrones e íconos
+04-Plantillas papelería y piezas digitales (SVG editable + PNG)
+05-Digital    avatar, favicon e íconos de app
+06-Fuentes    Albert Sans (OFL)
+Manual.pdf    manual de identidad
+
+Las firmas y símbolos están en curvas. Las plantillas usan texto editable en Albert Sans: instala la fuente antes de abrirlas.

@@ -1,0 +1,25 @@
+:root {
+  --anl-papel: #FFF4EA;
+  --anl-tinta: #2B0A1E;
+  --anl-primario: #E2007A;
+  --anl-secundario: #FFC23A;
+  --anl-acento: #FF5A2C;
+}
+
+/* Jacaranda */
+[data-paleta="jacaranda"] {
+  --anl-papel: #F7F3FC;
+  --anl-tinta: #1F0F3A;
+  --anl-primario: #7442E0;
+  --anl-secundario: #FFB1D6;
+  --anl-acento: #FF6A3D;
+}
+
+/* Buganvilia */
+[data-paleta="buganvilia"] {
+  --anl-papel: #FFF6EE;
+  --anl-tinta: #2A0B19;
+  --anl-primario: #B8135A;
+  --anl-secundario: #2FC7B0;
+  --anl-acento: #FFCE3A;
+}

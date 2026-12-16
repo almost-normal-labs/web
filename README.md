@@ -2,4 +2,34 @@
 
 # Almost Normal Labs
 
-Created in [T3 Code](https://t3.codes).
+Estudio independiente en México: apps tranquilas (hibi., zen., mori.) e investigación abierta.
+
+## Identidad · «Doble tinta»
+
+Dos modos con la misma lógica: **Riso** (día, papel) y **Nocturno** (noche, pantallas).
+Regla de la marca: *todo es regular salvo una cosa.*
+
+| Carpeta | Qué hay |
+| --- | --- |
+| `web/` | Sitio del estudio, estático y listo para subir (se genera con `py -3.14 identidad/generador/web.py`) |
+| `web/versiones/` | Tres versiones animadas del sitio (A · Imprenta, B · Frecuencia, C · Cartel); se generan con `py -3.14 identidad/generador/web_versiones.py` |
+| `web/diseno/` | A y B rehechas con la guía de diseño, más dos versiones con el orden de «Frecuencias» (`versiones/`); se generan con `py -3.14 identidad/generador/web_diseno.py` |
+| `identidad/kit/` | Kit completo: marca, color, gráficos, plantillas, objetos, digital, fuentes y `Manual.pdf` |
+| `identidad/kit/Ver-kit.html` | Galería para ver todo el kit en el navegador |
+| `identidad/generador/` | Scripts que generan el kit (`kit3.py`) y la galería (`showcase.py`) |
+| `identidad/exploracion/` | `00-primera-propuesta.html` (la libreta de puntos, origen de la idea «casi normal») y `Refinamiento.html` (las propuestas W, U, L y D que llevaron a la decisión) |
+| `identidad/exploracion/kits-refinados/` | Kits completos de la ronda anterior: W (solo Riso), L · Sello y D · Cuadernos, cada uno con su manual |
+
+### Regenerar el kit
+
+```bash
+py -3.14 identidad/generador/kit3.py          # todo (≈20 s)
+py -3.14 identidad/generador/kit3.py quick    # sin exportar PNG
+```
+
+Requiere Python con `fontTools`, `playwright` y `pymupdf`. `uharfbuzz` va incluido en `identidad/generador/.deps`.
+Para cambiar colores o textos, edita `RISO`, `NOCT` y `STUDIO` en `kit3.py`.
+
+### GitHub
+
+El perfil de la organización (`almost-normal-labs/.github`) usa los banners de `identidad/kit/08-GitHub-perfil`.

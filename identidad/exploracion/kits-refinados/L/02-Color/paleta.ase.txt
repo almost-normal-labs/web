@@ -1,0 +1,6 @@
+Adobe: importa paleta.gpl o copia los HEX de paleta.json.
+Algodón: #FFF4EA  RGB (255, 244, 234)  CMYK aprox. (0, 4, 8, 0)
+Tinta: #2B0A1E  RGB (43, 10, 30)  CMYK aprox. (0, 77, 30, 83)
+Rosa mexicano: #E2007A  RGB (226, 0, 122)  CMYK aprox. (0, 100, 46, 11)
+Cempasúchil: #FFC23A  RGB (255, 194, 58)  CMYK aprox. (0, 24, 77, 0)
+Mandarina: #FF5A2C  RGB (255, 90, 44)  CMYK aprox. (0, 65, 83, 0)

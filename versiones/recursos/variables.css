@@ -1,0 +1,28 @@
+:root {
+  --anl-papel: #F5F1E8;
+  --anl-tinta: #17123F;
+  --anl-primario: #2F4BFF;
+  --anl-secundario: #FF5AA8;
+  --anl-acento: #FFD23F;
+  --anl-cruce: #2F1AA8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --anl-papel: #14123A;
+    --anl-tinta: #F3F0FF;
+    --anl-primario: #5468FF;
+    --anl-secundario: #FF5C93;
+    --anl-acento: #F5E65B;
+    --anl-cruce: #FF9EFF;
+  }
+}
+
+[data-modo="nocturno"] {
+  --anl-papel: #14123A;
+  --anl-tinta: #F3F0FF;
+  --anl-primario: #5468FF;
+  --anl-secundario: #FF5C93;
+  --anl-acento: #F5E65B;
+  --anl-cruce: #FF9EFF;
+}

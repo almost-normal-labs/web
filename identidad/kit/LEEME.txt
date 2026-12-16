@@ -1,0 +1,16 @@
+Almost Normal Labs · Kit de identidad «Doble tinta»
+Modos: Riso (día) y Nocturno (noche)
+
+01-Marca        firma horizontal y vertical, símbolo, una tinta y versiones animadas
+02-Color        tokens (JSON, CSS con modo oscuro, Tailwind), paletas GPL y referencia CMYK
+03-Graficos     patrones (campo, línea, grabado, negativo, signo) en ambos modos, íconos, marcas de registro
+04-Plantillas   papelería, presentación, informe, carteles, redes, pantalla, submarcas
+05-Objetos      playeras, bolsa, taza, gorra, stickers
+06-Digital      avatares, favicon, íconos de app, recursos de GitHub
+07-Fuentes      Albert Sans (OFL)
+08-GitHub-perfil README y banners del perfil de la organización
+Ver-kit.html    galería para ver todo el kit en el navegador
+Manual.pdf      manual de identidad (16 páginas)
+
+Firmas y símbolos están en curvas. Las plantillas usan texto editable en Albert Sans: instala la fuente.
+Para regenerar todo:  py -3.14 identidad/generador/kit3.py

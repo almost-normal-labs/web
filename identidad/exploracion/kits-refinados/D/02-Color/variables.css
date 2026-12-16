@@ -1,0 +1,25 @@
+:root {
+  --anl-papel: #F3EBDD;
+  --anl-tinta: #18171A;
+  --anl-primario: #F0441F;
+  --anl-secundario: #2445D6;
+  --anl-acento: #FFC83A;
+}
+
+/* Kraft y botella */
+[data-paleta="kraft-y-botella"] {
+  --anl-papel: #EADCC3;
+  --anl-tinta: #1A1A17;
+  --anl-primario: #1E6B47;
+  --anl-secundario: #FF8FB1;
+  --anl-acento: #FF5A1F;
+}
+
+/* Lápiz */
+[data-paleta="lápiz"] {
+  --anl-papel: #F6F1E4;
+  --anl-tinta: #161616;
+  --anl-primario: #FFB81C;
+  --anl-secundario: #161616;
+  --anl-acento: #FF3B2F;
+}

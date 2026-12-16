@@ -1,0 +1,32 @@
+{
+  "principal": {
+    "papel": "#F3EBDD",
+    "tinta": "#18171A",
+    "primario": "#F0441F",
+    "secundario": "#2445D6",
+    "acento": "#FFC83A"
+  },
+  "nombres": {
+    "papel": "Papel",
+    "tinta": "Tinta",
+    "primario": "Tomate",
+    "secundario": "Cobalto",
+    "acento": "Maíz"
+  },
+  "alternativas": {
+    "Kraft y botella": {
+      "papel": "#EADCC3",
+      "tinta": "#1A1A17",
+      "primario": "#1E6B47",
+      "secundario": "#FF8FB1",
+      "acento": "#FF5A1F"
+    },
+    "Lápiz": {
+      "papel": "#F6F1E4",
+      "tinta": "#161616",
+      "primario": "#FFB81C",
+      "secundario": "#161616",
+      "acento": "#FF3B2F"
+    }
+  }
+}
