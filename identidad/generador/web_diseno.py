@@ -27,9 +27,12 @@ APPS = [
     dict(k='mori', name='mori.', area='Naturaleza y bioacústica', lead='Escucha, identifica, documenta.',
          body='Reconoce 11 377 especies por su canto. Sin conexión con mori. v1 Pocket (182 MB, listo para Android, iOS y Python). Código abierto con licencia Apache-2.0.',
          link=('Ver el código', 'https://github.com/almost-normal-labs/mori'), bg='var(--ink)', fg='var(--bg)', ac='var(--p)'),
+    dict(k='tomo', name='tomo.', area='Accesibilidad e IA local', lead='Tu teléfono, sin manos ni nube.',
+         body='Agente Android por voz, 100 % sin conexión, con aceleración en NPU Qualcomm Hexagon (~807 ms por toque, 91 ms voz local). Sin root ni Shizuku, en un APK de 43 MB.',
+         link=('Ver el código', 'https://github.com/almost-normal-labs/tomo'), bg='var(--p)', fg='#FFFFFF', ac='var(--a)'),
 ]
 RES = [
-    ('Bioacústica', 'mori. v1', 'Dos modelos base abiertos, Perch 2.0 y BirdNET+ V3.0, unidos por una red aprendida de 2 MB. Evaluado en cinco sitios nunca vistos, uno por continente. Sin conexión: mori. v1 Pocket, 182 MB.', ('Código y artículo', 'https://github.com/almost-normal-labs/mori')),
+    ('Bioacústica', 'mori. v1', 'Dos modelos base abiertos, Perch 2.0 y BirdNET+ V3.0, unidos por una red aprendida de 2 MB. Evaluado en cinco continentes: supera a Perch 2.0, BirdNET+ V3.0, BirdMAE y ConvNeXT. Sin conexión: mori. v1 Pocket (182 MB INT8) retiene 96 % del AP y casi duplica el F1 de Perch.', ('Código y artículo', 'https://github.com/almost-normal-labs/mori')),
     ('Calidad del aire', 'DK-PINN · PM₂.₅', 'Física óptica para sensores de bajo costo: una deconvolución de dispersión de Mie que separa partículas submicrónicas que estos sensores suelen confundir.', None),
     ('Matemáticas', 'Supercongruencias de Bala', 'Demostraciones verificadas por máquina en Lean 4 de congruencias conjeturadas por Peter Bala, incluido un contraejemplo a una afirmación publicada.', ('Repositorio', 'https://github.com/erickxsan/bala-supercongruences')),
 ]
@@ -126,7 +129,7 @@ def head(title, search, css, night=False):
 def foot(extra=''):
     return f'''</main>
 <footer class="band foot">{extra}<div class="wrap">{logo(100, True, 'big', 'var(--bg)')}
-<div class="frow"><nav aria-label="Enlaces"><a href="https://github.com/almost-normal-labs">GitHub</a><a href="https://usehibi.pages.dev/">hibi.</a><a href="https://github.com/almost-normal-labs/mori">mori.</a><a href="#inicio">Volver arriba ↑</a><a href="index.html">Otras versiones</a></nav>
+<div class="frow"><nav aria-label="Enlaces"><a href="https://github.com/almost-normal-labs">GitHub</a><a href="https://usehibi.pages.dev/">hibi.</a><a href="https://github.com/almost-normal-labs/mori">mori.</a><a href="https://github.com/almost-normal-labs/tomo">tomo.</a><a href="#inicio">Volver arriba ↑</a><a href="index.html">Otras versiones</a></nav>
 <span style="display:flex;align-items:center;gap:14px"><span class="cbar" aria-hidden="true"><i style="background:var(--p)"></i><i style="background:var(--mix)"></i><i style="background:var(--s)"></i><i style="background:var(--a)"></i></span>Estudio independiente · México · 2026</span></div></div></footer>'''
 
 def figs():

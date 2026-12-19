@@ -83,7 +83,7 @@ a.btn{transition:none}
 h2{font-size:clamp(36px,4vw,48px);letter-spacing:-.045em}
 h3{font-size:32px;letter-spacing:-.038em;line-height:1.08}
 .apps,.lab,.about,.research{display:grid;gap:clamp(22px,3vw,48px)}
-.apps{grid-template-columns:repeat(3,1fr);margin-top:42px}
+.apps{grid-template-columns:repeat(2,1fr);margin-top:42px}
 .viz{position:relative;aspect-ratio:1.42;background:var(--t,#0B0A26);overflow:hidden;border-radius:16px}
 .viz canvas{width:100%;height:100%;position:absolute;inset:0}
 .cal{inset:8% 10%;gap:clamp(6px,.8vw,12px)}
@@ -169,7 +169,7 @@ h3{font-size:32px;letter-spacing:-.038em;line-height:1.08}
 <section class="band" id="investigacion"><h2>Investigación abierta</h2><article class="research">
  <figure class="viz" role="img" aria-label="Oscilograma de un canto"><canvas data-k="osc"></canvas></figure>
  <header><p class="topic">Bioacústica</p><h3>mori. v1</h3></header>
- <div><p>Dos modelos base abiertos, Perch 2.0 y BirdNET+ V3.0, unidos por una red aprendida de 2 MB. Evaluado en cinco sitios nunca vistos, uno por continente. Sin conexión: mori. v1 Pocket, 182 MB.</p><a class="textlink" href="https://github.com/almost-normal-labs/mori" rel="noopener">Código y artículo <span aria-hidden="true">→</span></a></div></article><article class="research">
+ <div><p>Dos modelos base abiertos, Perch 2.0 y BirdNET+ V3.0, unidos por una red aprendida de 2 MB. Evaluado en cinco continentes: supera a Perch 2.0, BirdNET+ V3.0, BirdMAE y ConvNeXT. Sin conexión: mori. v1 Pocket (182 MB INT8) retiene 96 % del AP y casi duplica el F1 de Perch.</p><a class="textlink" href="https://github.com/almost-normal-labs/mori" rel="noopener">Código y artículo <span aria-hidden="true">→</span></a></div></article><article class="research">
  <figure class="viz" role="img" aria-label="Partículas de PM₂.₅"><canvas data-k="pm"></canvas></figure>
  <header><p class="topic">Calidad del aire</p><h3>DK-PINN · PM₂.₅</h3></header>
  <div><p>Física óptica para sensores de bajo costo: una deconvolución de dispersión de Mie que separa partículas submicrónicas que estos sensores suelen confundir.</p></div></article><article class="research">

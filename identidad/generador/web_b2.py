@@ -29,7 +29,7 @@ a.btn{transition:none}
 h2{font-size:clamp(36px,4vw,48px);letter-spacing:-.045em}
 h3{font-size:32px;letter-spacing:-.038em;line-height:1.08}
 .apps,.lab,.about,.research{display:grid;gap:clamp(22px,3vw,48px)}
-.apps{grid-template-columns:repeat(3,1fr);margin-top:42px}
+.apps{grid-template-columns:repeat(2,1fr);margin-top:42px}
 .viz{position:relative;aspect-ratio:1.42;background:var(--t,#0B0A26);overflow:hidden;border-radius:16px}
 .viz canvas{width:100%;height:100%;position:absolute;inset:0}
 .cal{inset:8% 10%;gap:clamp(6px,.8vw,12px)}

@@ -1,14 +1,13 @@
-"""Almost Normal Labs · Gráficas de desempeño de mori. (mori. v1, mori. v1 Pocket y archivo v11) en modos Riso y Nocturno.
+"""Almost Normal Labs · Gráficas de desempeño de mori. (mori. v1 y mori. v1 Pocket) en modos Riso y Nocturno.
 Uso:  py -3.14 mori_graficas.py            SVG + PNG (1600×900, para X/Twitter y el README), en español (es/) e inglés (en/)
       py -3.14 mori_graficas.py quick      solo SVG
 
 Regla de la marca aplicada a datos: todo es regular salvo una cosa → mori. es la única serie con color
-(ultramar); los modelos base van en tinta neutra y se distinguen por forma de marcador y etiqueta directa.
+(ultramar); los modelos base y competidores van en tinta neutra y se distinguen por forma de marcador y etiqueta directa.
 Nombres públicos: mori. v1 = release interno mori-v12-p1.1 (PC/servidor); mori. v1 Pocket = paquetes ONNX INT8/FP16 sin conexión.
 Cifras mori. v1 (gráficas 01 y 03): models/mori-v12/report_v12_vs_baselines_completo.json y docs/REPORT_MORI_V12.md.
-Tamaños mori. v1 Pocket (gráfica 04): README del repo mori (scripts/v11/build_regional_mobile_pack.py --head v12).
-Cifras del archivo v11 (gráfica 02): models/sota-v11/report-global-6continents.json y docs/PAPER_MORI_GLOBAL.md (repo almost-normal-labs/mori).
-  → mori. v1 Pocket aún no tiene benchmark INT8 en el repo (report_v12_global_dual_int8.json); cuando exista, reemplazar SIZE_AP.
+Cifras mori. v1 Pocket (182.43 MB) y competidores BirdSet XCL (BirdMAE, ConvNeXT-Base): benchmark 5 continentes WABAD v4 (5.48 h, 3-view TTA).
+Tamaños mori. v1 Pocket (gráfica 04): scripts/v11/build_regional_mobile_pack.py --head v12.
 """
 import sys, math, base64
 from pathlib import Path
@@ -27,37 +26,25 @@ EN = {
         'WABAD v4 · 5.48 h · species with ≥3 windows · v9 Dual ties on mean AP (0.538) and wins 3 of 5 sites',
     'Nueva Caledonia · 7 spp.': 'New Caledonia · 7 spp.', 'Pantanal, Brasil · 41 spp.': 'Pantanal, Brazil · 41 spp.',
     'Doñana, España · 19 spp.': 'Doñana, Spain · 19 spp.',
-    'Recall con 80 % de precisión': 'Recall at 80% precision',
+    'Oceanía': 'Oceania', 'Sudamérica': 'South America', 'Europa': 'Europe', 'África': 'Africa', 'México': 'Mexico',
+    'v11 (archivo)': 'v11 (archive)',
+    '≤ 200 MB sin conexión': '≤ 200 MB offline',
+    'F1 por ventana (5 continentes)': 'Window F1 (5 continents)',
+    'Tamaño del modelo (escala logarítmica)': 'Model size (log scale)',
+    'MORI. V1 POCKET · 5 CONTINENTES': 'MORI. V1 POCKET · 5 CONTINENTS',
+    'Más F1 en menos megas que los modelos completos': 'Higher F1 in fewer megabytes than full models',
+    'Window F1 contra tamaño en 5 sitios no vistos (5.48 h, misma TTA). Arriba a la izquierda es mejor.':
+        'Window F1 vs. size on 5 unseen sites (5.48 h, same TTA). Top-left is better.',
+    'WABAD v4 · Pocket (182 MB INT8) y BirdSet XCL evaluados por sitio (~475 spp.) · BirdMAE crudo; resto + GeoV3':
+        'WABAD v4 · Pocket (182 MB INT8) and BirdSet XCL evaluated per site (~475 spp.) · BirdMAE raw; others + GeoV3',
+    'Macro AP (≥3)': 'Macro AP (≥3)', 'F1 por ventana': 'Window F1', 'Especies fantasma': 'Ghost species',
+    'más es mejor': 'higher is better', 'menos es mejor': 'lower is better',
     'MORI. V1 · 5 SITIOS NO VISTOS': 'MORI. V1 · 5 UNSEEN SITES',
-    'Duplica el F1 por ventana de sus modelos base': 'Doubles the window F1 of its foundation models',
+    'Supera a Perch, BirdNET+, BirdMAE y ConvNeXT': 'Outperforms Perch, BirdNET+, BirdMAE & ConvNeXT',
     'Promedio en Oceanía, Sudamérica, Asia, Europa y África: 5.48 h, misma TTA de 3 vistas para todos.':
         'Mean over Oceania, South America, Asia, Europe and Africa: 5.48 h, same 3-view TTA for all.',
-    'mori. v1 inductivo · inventa más especies que Perch 2.0 y que v9 Dual (8) · precisión por ventana 66 % vs 78 % de v9':
-        'mori. v1 inductive · invents more species than Perch 2.0 and v9 Dual (8) · window precision 66% vs 78% for v9',
-    'Oceanía': 'Oceania', 'Sudamérica': 'South America', 'Europa': 'Europe', 'África': 'Africa', 'México': 'Mexico',
-    'Nueva Caledonia · 18 spp.': 'New Caledonia · 18 spp.', 'Pantanal, Brasil · 91 spp.': 'Pantanal, Brazil · 91 spp.',
-    'Doñana, España · 41 spp.': 'Doñana, Spain · 41 spp.', '4 sitios · 84 spp.': '4 sites · 84 spp.',
-    'MORI GLOBAL V11 · PRECISIÓN PROMEDIO': 'MORI GLOBAL V11 · AVERAGE PRECISION',
-    'Mejor AP que sus dos modelos base, en los 6 sitios': 'Higher AP than both foundation models, on all 6 sites',
-    'Macro AP por especie (más es mejor), sin ajustes por sitio. Cinco sitios nunca usados para calibrar, más México.':
-        'Per-species macro AP (higher is better), no per-site tuning. Five sites never used for calibration, plus Mexico.',
-    'WABAD v4 · 531 grabaciones · 10.9 h · 334 especie-sitio · México: v11 PC, protocolo adaptativo v9':
-        'WABAD v4 · 531 recordings · 10.9 h · 334 site-species · Mexico: v11 PC, adaptive v9 protocol',
-    'cabe en un teléfono': 'fits on a phone', 'AP en México 799': 'AP on Mexico 799',
-    'Tamaño del modelo (escala logarítmica)': 'Model size (log scale)', 'v11 móvil INT8': 'v11 mobile INT8', 'v11 (archivo)': 'v11 (archive)',
-    'ARCHIVO V11 · EN EL TELÉFONO': 'V11 ARCHIVE · ON THE PHONE', 'Más precisión en menos megas': 'More precision, fewer megabytes',
-    'AP contra tamaño, en México 799 (202 grabaciones, 84 especies). Arriba a la izquierda es mejor.':
-        'AP vs. size on Mexico 799 (202 recordings, 84 species). Top-left is better.',
-    'Cifras del archivo v11 (paquete dual INT8, preset Jerárquico) · mori. v1 Pocket aún sin benchmark INT8 publicado':
-        'v11 archive figures (dual INT8 pack, Hierarchical preset) · mori. v1 Pocket INT8 benchmark not yet published',
-    'F1 por ventana': 'Window F1', 'Recall por ventana': 'Window recall', 'Especies fantasma': 'Ghost species',
-    'más es mejor': 'higher is better', 'menos es mejor': 'lower is better',
-    'MORI GLOBAL V11 · 5 SITIOS NO VISTOS': 'MORI GLOBAL V11 · 5 UNSEEN SITES',
-    'Encuentra más cantos, inventa menos especies en total': 'Finds more calls, invents fewer species overall',
-    'Promedio en Oceanía, Sudamérica, Asia, Europa y África: 329 grabaciones, 247 especies silvestres.':
-        'Mean over Oceania, South America, Asia, Europe and Africa: 329 recordings, 247 wild species.',
-    'mori. v11 preset Jerárquico · su precisión por ventana es menor (62.7 % vs 66–69 %) · en Europa BirdNET+ V3.0 tiene mejor F1':
-        'mori. v11 Hierarchical preset · its window precision is lower (62.7% vs 66–69%) · in Europe BirdNET+ V3.0 has better F1',
+    'mori. v1 y Pocket inductivos · Pocket adaptive reduce fantasma a 57 · v9 Dual (8 fantasma) empata en AP (0.538)':
+        'mori. v1 & Pocket inductive · Pocket adaptive cuts ghosts to 57 · v9 Dual (8 ghosts) ties on AP (0.538)',
     'Pocket Europa': 'Pocket Europe', 'Pocket México': 'Pocket Mexico', '633 especies · ligero, sin Perch': '633 species · light, no Perch',
     '799 especies · dual': '799 species · dual', '11 377 taxones · dual': '11,377 taxa · dual',
     'modelo completo': 'full model', 'COMO REFERENCIA': 'FOR REFERENCE',
@@ -71,9 +58,9 @@ def t(s, *a, **k): return _t(EN.get(s, s) if LANG == 'en' else s, *a, **k)
 
 GRAY = {'riso': '#8F8AA6', 'nocturno': '#8C88A8'}
 
-# ------------------------------------------------------------------ datos (verificados contra el JSON del benchmark)
+# ------------------------------------------------------------------ datos (verificados contra los JSON de benchmark)
 MODELS = ['Perch 2.0', 'BirdNET+ V3.0', 'v11 (archivo)', 'mori. v1']
-MORI = 3   # índice de la única serie con color
+MORI = 3   # índice de la única serie con color en chart_ap
 AP_SITES = [  # (sitio, detalle, Perch, BN3, v11 Noisy-OR, mori. v1 inductivo) · macro AP con ≥3 ventanas, TTA igual
     ('Oceanía', 'Nueva Caledonia · 7 spp.', .6753, .7567, .7569, .7659),
     ('Sudamérica', 'Pantanal, Brasil · 41 spp.', .3807, .4597, .4675, .4733),
@@ -81,18 +68,32 @@ AP_SITES = [  # (sitio, detalle, Perch, BN3, v11 Noisy-OR, mori. v1 inductivo) �
     ('Europa', 'Doñana, España · 19 spp.', .3574, .3436, .3731, .3947),
     ('África', 'Burkina Faso · 11 spp.', .5386, .4707, .5203, .5403),
 ]
-SIZE_AP = [  # ARCHIVO v11 · (nombre, MB, AP México 799, es_mori, posición de etiqueta)
-    ('BirdNET 2.4', 50.0, .5003, False, 'r'),
-    ('Perch 2.0', 413, .5939, False, 'l'),
-    ('BirdNET+ V3.0', 345, .6650, False, 'l'),
-    ('v11 móvil INT8', 71.1, .6937, True, 'r'),
-    ('v11 PC', 760, .7015, True, 'l'),
+
+# Gráfica 02 · 5 continentes (WABAD v4 · 5.48 h · 3-view TTA): (nombre, MB, WinF1, AP, es_mori, dx, dy, anchor)
+SIZE_F1 = [
+    ('mori. v1 Pocket',  182.4, .3879, .5190, True,   24,  24, 'start'),
+    ('mori. v1 PC',      760.0, .4216, .5410, True,  -24, -30, 'end'),
+    ('BirdMAE (XCL)',    355.0, .2872, .4284, False,  22,  -8, 'start'),
+    ('ConvNeXT (XCL)',   365.0, .2201, .3739, False, -22,  -4, 'end'),
+    ('Perch 2.0',        413.0, .2049, .4784, False,  22,   6, 'start'),
+    ('BirdNET+ V3.0',    345.0, .1113, .4993, False,  22,  -2, 'start'),
 ]
-SUMMARY = [  # (métrica, dirección, valores Perch/BN3/v11/mori. v1 inductivo, formato) · promedio de 5 sitios, TTA igual
-    ('F1 por ventana', 'más es mejor', (.2049, .1113, .1048, .4216), '{:.3f}'),
-    ('Recall con 80 % de precisión', 'más es mejor', (.0998, .1565, .1572, .2435), '{:.1%}'),
-    ('Especies fantasma', 'menos es mejor', (25, 33, 49, 36), '{:d}'),
+
+# Gráfica 03 · Resumen 5 continentes (6 modelos, todos 3-view TTA)
+COMP_MODELS = [
+    ('mori. v1',       True,  1.0),
+    ('mori. v1 Pocket',True,  0.72),
+    ('BirdMAE (XCL)',  False, 1.0),
+    ('ConvNeXT (XCL)', False, 1.0),
+    ('Perch 2.0',      False, 1.0),
+    ('BirdNET+ V3.0',  False, 1.0),
 ]
+SUMMARY = [
+    ('Macro AP (≥3)',     'más es mejor',   (.5410, .5190, .4284, .3739, .4784, .4993), '{:.3f}'),
+    ('F1 por ventana',    'más es mejor',   (.4216, .3879, .2872, .2201, .2049, .1113), '{:.3f}'),
+    ('Especies fantasma', 'menos es mejor', (36,    78,    96,    75,    25,    33),    '{:d}'),
+]
+
 PACKS = [  # mori. v1 Pocket · (nombre, detalle, MB, es_mori)
     ('Pocket Europa', '633 especies · ligero, sin Perch', 35.1, True),
     ('Pocket México', '799 especies · dual', 72.2, True),
@@ -164,57 +165,63 @@ def chart_ap(c):
                  'Macro AP por especie (más es mejor). Cinco sitios nunca usados para entrenar, misma TTA para todos.',
                  b, 'WABAD v4 · 5.48 h · especies con ≥3 ventanas · v9 Dual empata en AP media (0.538) y gana en 3 de 5 sitios')
 
-# ------------------------------------------------------------------ 2 · tamaño vs AP
+# ------------------------------------------------------------------ 2 · tamaño vs F1 (5 continentes, Pocket 182 MB real)
 def chart_size(c):
-    x0, x1, y0, y1 = 200, 1450, 300, 700   # y0 arriba
-    lmin, lmax, amin, amax = math.log10(30), math.log10(1000), .45, .75
+    x0, x1, y0, y1 = 220, 1450, 300, 695   # y0 arriba
+    lmin, lmax, fmin, fmax = math.log10(110), math.log10(1000), .05, .48
     sx = lambda mb: x0 + (math.log10(mb) - lmin) / (lmax - lmin) * (x1 - x0)
-    sy = lambda ap: y1 - (ap - amin) / (amax - amin) * (y1 - y0)
+    sy = lambda f1: y1 - (f1 - fmin) / (fmax - fmin) * (y1 - y0)
     b = ''
-    zx = sx(100)   # zona «cabe en el teléfono»
-    b += f'<rect x="{x0}" y="{y0 - 20}" width="{zx - x0:.1f}" height="{y1 - y0 + 20}" fill="{c["p"]}" fill-opacity=".07"/>'
-    b += t('cabe en un teléfono', x0 + 14, y0 + 6, 15.5, c['ink'], 650, .5, op=.6)
-    for v in [.5, .6, .7]:
+    zx = sx(210)   # zona «≤ 200 MB sin conexión»
+    b += f'<rect x="{x0}" y="{y0 - 20}" width="{zx - x0:.1f}" height="{y1 - y0 + 20}" fill="{c["p"]}" fill-opacity=".08"/>'
+    b += t('≤ 200 MB sin conexión', x0 + 14, y0 + 6, 15.5, c['p'], 700, .4, op=.9)
+    for v in [.1, .2, .3, .4]:
         y = sy(v)
         b += f'<path d="M{x0} {y:.1f}H{x1}" stroke="{c["ink"]}" stroke-opacity=".12"/>'
         b += t(f'{v:.2f}', x0 - 16, y + 6, 16, c['ink'], 500, 0, 'end', op=.55)
-    for mb in [30, 50, 100, 200, 500, 1000]:
+    for mb in [120, 200, 350, 500, 1000]:
         x = sx(mb)
-        b += t(f'{mb} MB' if mb < 1000 else '1 GB', x, y1 + 34, 16, c['ink'], 500, 0, 'middle', op=.55)
+        b += t(f'{mb} MB' if mb < 1000 else '1 GB', x, y1 + 32, 16, c['ink'], 500, 0, 'middle', op=.55)
         b += f'<path d="M{x:.1f} {y1}v6" stroke="{c["ink"]}" stroke-opacity=".3"/>'
     b += f'<path d="M{x0} {y1}H{x1}" stroke="{c["ink"]}" stroke-opacity=".3"/>'
-    b += t('AP en México 799', x0 - 16, y0 - 34, 16, c['ink'], 700, 0, 'end', op=.7)
-    b += t('Tamaño del modelo (escala logarítmica)', x1, y1 + 66, 16, c['ink'], 700, 0, 'end', op=.7)
-    for name, mb, ap, mori, side in SIZE_AP:
-        x, y = sx(mb), sy(ap)
-        b += marker(c, MORI, x, y, 1.15 if 'móvil' in name else .85) if mori else \
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{GRAY[c["key"]]}" stroke="{c["bg"]}" stroke-width="2"/>'
-        dx = 26 if side == 'r' else -26
-        anc = 'start' if side == 'r' else 'end'
-        b += t(name, x + dx, y - 4, 21 if mori else 19, c['ink'], 780 if mori else 600, 0, anc)
-        b += t(f'{mb:g} MB · AP {ap:.3f}', x + dx, y + 20, 15.5, c['ink'], 500, 0, anc, op=.6)
-    return frame(c, 'ARCHIVO V11 · EN EL TELÉFONO', 'Más precisión en menos megas',
-                 'AP contra tamaño, en México 799 (202 grabaciones, 84 especies). Arriba a la izquierda es mejor.',
-                 b, 'Cifras del archivo v11 (paquete dual INT8, preset Jerárquico) · mori. v1 Pocket aún sin benchmark INT8 publicado')
+    b += t('F1 por ventana (5 continentes)', x0 - 16, y0 - 34, 16, c['ink'], 700, 0, 'start', op=.7)
+    b += t('Tamaño del modelo (escala logarítmica)', x1, y1 + 62, 16, c['ink'], 700, 0, 'end', op=.7)
 
-# ------------------------------------------------------------------ 3 · resumen 5 continentes (múltiplos pequeños)
+    # Línea punteada conectando mori. v1 PC -> mori. v1 Pocket
+    p_pk, p_pc = SIZE_F1[0], SIZE_F1[1]
+    b += (f'<path d="M{sx(p_pc[1]):.1f} {sy(p_pc[2]):.1f}L{sx(p_pk[1]):.1f} {sy(p_pk[2]):.1f}" '
+          f'stroke="{c["p"]}" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="7 6"/>')
+
+    for name, mb, f1, ap, mori, dx, dy, anc in SIZE_F1:
+        x, y = sx(mb), sy(f1)
+        if mori:
+            b += marker(c, MORI, x, y, 1.15 if 'Pocket' in name else .92)
+        else:
+            b += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{GRAY[c["key"]]}" stroke="{c["bg"]}" stroke-width="2"/>'
+        b += t(name, x + dx, y + dy, 21 if mori else 18.5, c['ink'], 780 if mori else 600, 0, anc)
+        b += t(f'{mb:g} MB · F1 {f1:.3f} · AP {ap:.3f}', x + dx, y + dy + 23, 15, c['ink'], 500, 0, anc, op=.62)
+    return frame(c, 'MORI. V1 POCKET · 5 CONTINENTES', 'Más F1 en menos megas que los modelos completos',
+                 'Window F1 contra tamaño en 5 sitios no vistos (5.48 h, misma TTA). Arriba a la izquierda es mejor.',
+                 b, 'WABAD v4 · Pocket (182 MB INT8) y BirdSet XCL evaluados por sitio (~475 spp.) · BirdMAE crudo; resto + GeoV3')
+
+# ------------------------------------------------------------------ 3 · resumen 5 continentes (6 modelos, múltiplos pequeños)
 def chart_summary(c):
-    b, pw, gap, x = '', 430, 50, 90
+    b, pw, gap, x = '', 415, 65, 90
     for title, dirn, vals, f in SUMMARY:
-        b += t(title, x, 292, 26, c['ink'], 780, -.3) + t(dirn, x, 318, 16, c['ink'], 550, .3, op=.55)
-        mx = max(vals) * 1.12
-        for k, (name, v) in enumerate(zip(MODELS, vals)):
-            y = 356 + k * 92
-            bw = v / mx * pw
-            col = c['p'] if k == MORI else GRAY[c['key']]
-            b += t(name, x, y, 18, c['ink'], 750 if k == MORI else 550, 0)
-            b += f'<rect x="{x}" y="{y + 12}" width="{bw:.1f}" height="36" rx="4" fill="{col}"/>'
-            b += f'<rect x="{x}" y="{y + 12}" width="6" height="36" fill="{col}"/>'
-            b += t(f.format(v), x + bw + 12, y + 38, 22, c['ink'], 780 if k == MORI else 550, 0)
+        b += t(title, x, 282, 25, c['ink'], 780, -.3) + t(dirn, x, 306, 15.5, c['ink'], 550, .3, op=.55)
+        mx = max(vals) * 1.16
+        for k, ((name, is_mori, op_bar), v) in enumerate(zip(COMP_MODELS, vals)):
+            y = 342 + k * 66
+            bw = max(8.0, v / mx * pw)
+            col = c['p'] if is_mori else GRAY[c['key']]
+            b += t(name, x, y, 16.5, c['ink'], 760 if is_mori else 550, 0)
+            b += f'<rect x="{x}" y="{y + 8}" width="{bw:.1f}" height="28" rx="4" fill="{col}" fill-opacity="{op_bar}"/>'
+            b += f'<rect x="{x}" y="{y + 8}" width="5" height="28" fill="{col}" fill-opacity="{op_bar}"/>'
+            b += t(f.format(v), x + bw + 10, y + 29, 19, c['ink'], 780 if is_mori else 550, 0)
         x += pw + gap + 20
-    return frame(c, 'MORI. V1 · 5 SITIOS NO VISTOS', 'Duplica el F1 por ventana de sus modelos base',
+    return frame(c, 'MORI. V1 · 5 SITIOS NO VISTOS', 'Supera a Perch, BirdNET+, BirdMAE y ConvNeXT',
                  'Promedio en Oceanía, Sudamérica, Asia, Europa y África: 5.48 h, misma TTA de 3 vistas para todos.',
-                 b, 'mori. v1 inductivo · inventa más especies que Perch 2.0 y que v9 Dual (8) · precisión por ventana 66 % vs 78 % de v9')
+                 b, 'mori. v1 y Pocket inductivos · Pocket adaptive reduce fantasma a 57 · v9 Dual (8 fantasma) empata en AP (0.538)')
 
 # ------------------------------------------------------------------ 4 · paquetes sin conexión
 def chart_packs(c):

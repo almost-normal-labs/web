@@ -45,6 +45,10 @@ STYLE = STYLE2 + r"""
 .num .k2{color:var(--s);transform:translate(var(--dx,.03em),var(--dy,.05em))}
 .num .k1{position:relative}
 .fig p{font-size:16px;max-width:24ch}
+.bench-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.bench-grid figure{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#08111F}
+.bench-grid img{display:block;width:100%;height:auto}
+.bench-grid figcaption{padding:12px 16px;font-size:14px;opacity:.78;border-top:1px solid var(--line)}
 .research .viz:has([data-k=pascal]){cursor:pointer}
 /* hibi. y zen.: familia «Sello sereno» (washi, sumi, una nota bermellón; jade y ocre para datos) */
 .seal{position:absolute;left:6%;top:8%;width:11%;height:auto;z-index:1}
@@ -56,7 +60,7 @@ STYLE = STYLE2 + r"""
 footer{position:relative;overflow:hidden}
 footer>canvas{position:absolute;inset:0;width:100%;height:100%}
 footer>*:not(canvas){position:relative}
-@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(2){border-right:0}.fig:nth-child(3){padding-left:0}.symnote{margin:-46px auto 40px;text-align:center}}
+@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(2){border-right:0}.fig:nth-child(3){padding-left:0}.bench-grid{grid-template-columns:1fr}.symnote{margin:-46px auto 40px;text-align:center}}
 @media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}.fig{padding-left:0;border-right:0;border-bottom:1px solid var(--line)}}
 @media(hover:none){.viz .hint{opacity:.85}}
 """
@@ -109,6 +113,21 @@ VIZ.zen=(c,x)=>{let t=0,a=1;return{step(dt){t+=dt*.5;a=lerp(a,c._m.in?.35:1,.04)
   x.fillStyle='rgba(46,140,126,.16)';x.beginPath();x.moveTo(pts[0][0],B);pts.forEach(p=>x.lineTo(p[0],p[1]));x.lineTo(pts[60][0],B);x.fill();
   x.strokeStyle='#23705F';x.lineWidth=Math.max(3,W*.008);x.lineJoin='round';x.lineCap='round';x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
   const e=pts[60];x.fillStyle='#D9472C';x.beginPath();x.arc(e[0],e[1],Math.max(6,W*.019),0,7);x.fill();x.strokeStyle='#EFE8DB';x.lineWidth=3;x.stroke()}}};
+// tomo.: voz manos libres + objetivos táctiles locales en pantalla Android
+VIZ.tomo=(c,x)=>{let t=0,tx=.52,ty=.44;const nodes=[[.38,.32],[.64,.32],[.38,.56],[.64,.56],[.51,.74]];
+ return{step(dt){t+=dt;const m=c._m,tgt=nodes[Math.floor(t*.7)%nodes.length];
+  tx=lerp(tx,m.in?clamp(m.x/c.W,.28,.72):tgt[0],.1);ty=lerp(ty,m.in?clamp(m.y/c.H,.2,.8):tgt[1],.1)},
+ draw(){const W=c.W,H=c.H,pw=W*.44,ph=H*.78,px=(W-pw)/2,py=(H-ph)/2;
+  x.globalCompositeOperation='source-over';x.fillStyle='#0B0A26';x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(243,240,255,.22)';x.lineWidth=2;x.beginPath();x.roundRect(px,py,pw,ph,16);x.stroke();
+  for(const [nx,ny] of nodes){x.fillStyle='rgba(84,104,255,.18)';x.beginPath();x.roundRect(nx*W-W*.08,ny*H-H*.055,W*.16,H*.11,8);x.fill()}
+  x.globalCompositeOperation='screen';
+  for(const [col,amp,ph] of [[C.p,18,0],[C.s,12,1.6]]){x.strokeStyle=col;x.lineWidth=2.2;x.beginPath();
+   for(let X=W*.08;X<=W*.92;X+=3){const u=(X-W*.08)/(W*.84),env=Math.sin(u*Math.PI),y=H*.5+Math.sin(u*16+t*5+ph)*amp*env;if(X>W*.08)x.lineTo(X,y);else x.moveTo(X,y)}x.stroke()}
+  const cx=tx*W,cy=ty*H,r=Math.min(W,H)*(.036+.015*Math.sin(t*5));
+  x.strokeStyle=C.a;x.lineWidth=2.5;x.beginPath();x.arc(cx,cy,r*1.8,0,7);x.stroke();
+  x.fillStyle=C.a;x.beginPath();x.arc(cx,cy,r*.65,0,7);x.fill();
+  x.globalCompositeOperation='source-over'}}};
 VIZ.hilos=(c,x)=>{let t=0,k=0,mx=-1e4,my=-1e4;return{step(dt){t+=dt;const m=c._m;k=lerp(k,m.in?1:0,.06);if(m.in){mx=lerp(mx<-9e3?m.x:mx,m.x,.15);my=lerp(my<-9e3?m.y:my,m.y,.15)}},
  draw(){const W=c.W,H=c.H;x.clearRect(0,0,W,H);x.globalCompositeOperation='screen';x.lineWidth=2;
   for(let i=0;i<18;i++){const b=H*.04+i*H/17;x.strokeStyle=i===12?C.a:(i%2?C.s:C.p);x.globalAlpha=.5;x.beginPath();
@@ -169,11 +188,13 @@ def build():
         ('Asistencia del mes', '#F6F1E8', seal('hibi') + CAL, '#E8573B'),
         ('Gasto del mes', '#EFE8DB', seal('zeni') + '<canvas data-k="zen"></canvas>', '#45B09E'),
         ('Espectrograma de cantos', '#0B0A26', '<canvas data-k="canto"></canvas>', 'var(--a)'),
+        ('Control por voz sin conexión', '#0B0A26', '<canvas data-k="tomo"></canvas>', 'var(--p)'),
     ]
     descriptions = [
         'Lleva la asistencia, las calificaciones y los pagos de tus alumnos en un solo lugar.',
         'Una app para llevar tus finanzas personales con calma.',
-        'Identifica 11 377 especies por su canto. Sin conexión, mori. v1 Pocket ocupa de 35 a 182 MB y está listo para Android, iOS y Python. Código abierto con licencia Apache-2.0.',
+        'Identifica 11 377 especies por su canto. Sin conexión, mori. v1 Pocket ocupa de 35 a 182 MB y supera a Perch 2.0, BirdNET+ V3.0, BirdMAE y ConvNeXT. Apache-2.0.',
+        'Controla tu teléfono Android por voz, 100 % sin conexión y sin root. Aceleración en NPU Qualcomm Hexagon (~807 ms por toque, 91 ms voz local) en un APK de 43 MB.',
     ]
     apps = ''.join(f"""<article class="app" id="{a['k']}" style="--bk:{bk}">
  <div class="viz" style="--t:{color}" role="img" aria-label="{title}">{art}</div>
@@ -194,7 +215,7 @@ def build():
     figs = '<div class="figs">' + ''.join(
         f'<div class="fig"><b class="num"><span class="k2" aria-hidden="true">{esc(n).replace(" ", "&nbsp;")}</span>'
         f'<span class="k1">{esc(n).replace(" ", "&nbsp;")}</span></b><p>{esc(d)}</p></div>' for n, d in FIGS) + '</div>'
-    words = ['hibi.', 'zen.', 'mori.', 'bioacústica', 'calidad del aire', 'matemáticas', 'ciencia abierta', 'casi normal']
+    words = ['hibi.', 'zen.', 'mori.', 'tomo.', 'bioacústica', 'calidad del aire', 'matemáticas', 'ciencia abierta', 'casi normal']
     tape = ''.join(f'<span{" class=\"one\"" if w == "casi normal" else ""}>{esc(w)}</span>{mark(22, False)}' for w in words)
     lab = ''.join(f'<a href="{url}"><h3>{esc(title)} ↗</h3><p>{esc(desc)}</p></a>' for title, desc, url in LAB)
     body = head('Almost Normal Labs · Aplicaciones e investigación abierta',
@@ -211,7 +232,11 @@ def build():
 </section>
 <section class="band" id="aplicaciones"><h2>Aplicaciones</h2><div class="apps">{apps}</div></section>
 <div class="tape" aria-hidden="true"><div class="mq">{tape}{tape}</div></div>
-<section class="band" id="investigacion"><h2>Investigación abierta</h2>{''.join(research)}{figs}</section>
+<section class="band" id="investigacion"><h2>Investigación abierta</h2>{''.join(research)}{figs}
+<div class="bench-grid">
+ <figure><img src="../graficas/03-resumen-5-continentes-nocturno.png" alt="mori. v1 y mori. v1 Pocket frente a Perch 2.0, BirdNET+ V3.0, BirdMAE y ConvNeXT en 5 sitios no vistos" loading="lazy"><figcaption>mori. v1 y mori. v1 Pocket frente a modelos base y BirdSet XCL (5 continentes, 3-view TTA).</figcaption></figure>
+ <figure><img src="../graficas/02-tamano-vs-precision-nocturno.png" alt="Tamaño del modelo contra F1 por ventana en 5 continentes: mori. v1 Pocket en 182 MB" loading="lazy"><figcaption>Eficiencia: mori. v1 Pocket (182 MB INT8) logra más F1 que los modelos completos de 345–413 MB.</figcaption></figure>
+</div></section>
 <section class="band about" id="estudio">
  <div><h2>El estudio</h2><p>{ABOUT}</p>
  <p><strong>Erick Sandoval Flores</strong><br>Diseño, desarrollo e investigación</p>
@@ -224,6 +249,7 @@ def build():
 <footer class="band"><canvas data-k="hilos" aria-hidden="true"></canvas>{logo(100, True, 'big')}
  <div class="frow"><nav aria-label="Enlaces"><a href="https://github.com/almost-normal-labs">GitHub ↗</a>
  <a href="https://usehibi.pages.dev/">hibi.</a><a href="https://github.com/almost-normal-labs/mori">mori.</a>
+ <a href="https://github.com/almost-normal-labs/tomo">tomo.</a>
  <a href="index.html">Otras versiones</a><a href="#inicio">Volver arriba ↑</a></nav>
  <span>Estudio independiente · México · 2026</span></div>
 </footer>"""
