@@ -30,13 +30,26 @@ EN = {
     'v11 (archivo)': 'v11 (archive)',
     '≤ 200 MB sin conexión': '≤ 200 MB offline',
     'F1 por ventana (5 continentes)': 'Window F1 (5 continents)',
+    'Macro AP por especie (5 continentes)': 'Per-species Macro AP (5 continents)',
+    'Micro AP global (5 continentes)': 'Global Micro AP (5 continents)',
     'Tamaño del modelo (escala logarítmica)': 'Model size (log scale)',
     'MORI. V1 POCKET · 5 CONTINENTES': 'MORI. V1 POCKET · 5 CONTINENTS',
     'Más F1 en menos megas que los modelos completos': 'Higher F1 in fewer megabytes than full models',
     'Window F1 contra tamaño en 5 sitios no vistos (5.48 h, misma TTA). Arriba a la izquierda es mejor.':
         'Window F1 vs. size on 5 unseen sites (5.48 h, same TTA). Top-left is better.',
+    'MORI. V1 POCKET · PRECISIÓN SIN UMBRAL': 'MORI. V1 POCKET · THRESHOLD-FREE AP',
+    'Más Macro AP en 182 MB que en 345–413 MB': 'Higher Macro AP in 182 MB than in 345–413 MB',
+    'Macro AP (≥3 ventanas) contra tamaño en 5 continentes (5.48 h, misma TTA). Arriba a la izquierda es mejor.':
+        'Macro AP (≥3 windows) vs. size across 5 continents (5.48 h, same TTA). Top-left is better.',
+    'Retiene el 97.7 % del Micro AP con 4.2× menos peso': 'Retains 97.7% of Micro AP at 4.2× smaller size',
+    'Micro AP (µAP) contra tamaño en 5 continentes (5.48 h, misma TTA). Arriba a la izquierda es mejor.':
+        'Micro AP (µAP) vs. size across 5 continents (5.48 h, same TTA). Top-left is better.',
     'WABAD v4 · Pocket (182 MB INT8) y BirdSet XCL evaluados por sitio (~475 spp.) · BirdMAE crudo; resto + GeoV3':
         'WABAD v4 · Pocket (182 MB INT8) and BirdSet XCL evaluated per site (~475 spp.) · BirdMAE raw; others + GeoV3',
+    'WABAD v4 · métrica libre de umbral · Pocket (182 MB INT8) retiene 95.9 % del Macro AP del PC (~760 MB)':
+        'WABAD v4 · threshold-free metric · Pocket (182 MB INT8) retains 95.9% of PC (~760 MB) Macro AP',
+    'WABAD v4 · métrica libre de umbral · Pocket y BirdSet XCL evaluados por sitio (~475 spp.) vs 1 500 cols en PC':
+        'WABAD v4 · threshold-free metric · Pocket and BirdSet XCL evaluated per site (~475 spp.) vs 1,500 cols on PC',
     'Macro AP (≥3)': 'Macro AP (≥3)', 'F1 por ventana': 'Window F1', 'Especies fantasma': 'Ghost species',
     'más es mejor': 'higher is better', 'menos es mejor': 'lower is better',
     'MORI. V1 · 5 SITIOS NO VISTOS': 'MORI. V1 · 5 UNSEEN SITES',
@@ -77,6 +90,24 @@ SIZE_F1 = [
     ('ConvNeXT (XCL)',   365.0, .2201, .3739, False, -22,  -4, 'end'),
     ('Perch 2.0',        413.0, .2049, .4784, False,  22,   6, 'start'),
     ('BirdNET+ V3.0',    345.0, .1113, .4993, False,  22,  -2, 'start'),
+]
+# Gráfica 05 · Tamaño vs Macro AP (≥3 ventanas, libre de umbral): (nombre, MB, AP, WinF1, es_mori, dx, dy, anchor)
+SIZE_MAP = [
+    ('mori. v1 Pocket',  182.4, .5190, .3879, True,   22, -44, 'start'),
+    ('mori. v1 PC',      760.0, .5410, .4216, True,  -24, -30, 'end'),
+    ('BirdNET+ V3.0',    345.0, .4993, .1113, False, -22,  10, 'end'),
+    ('Perch 2.0',        413.0, .4784, .2049, False,  22,  -4, 'start'),
+    ('BirdMAE (XCL)',    355.0, .4284, .2872, False,  22,  -4, 'start'),
+    ('ConvNeXT (XCL)',   365.0, .3739, .2201, False,  22,  -4, 'start'),
+]
+# Gráfica 06 · Tamaño vs Micro AP (µAP, libre de umbral): (nombre, MB, uAP, AP, es_mori, dx, dy, anchor)
+SIZE_UAP = [
+    ('mori. v1 Pocket',  182.4, .4192, .5190, True,   24,  24, 'start'),
+    ('mori. v1 PC',      760.0, .4291, .5410, True,  -24, -30, 'end'),
+    ('BirdMAE (XCL)',    355.0, .3427, .4284, False,  22,  -8, 'start'),
+    ('ConvNeXT (XCL)',   365.0, .3090, .3739, False, -22,   4, 'end'),
+    ('BirdNET+ V3.0',    345.0, .2030, .4993, False, -22, -10, 'end'),
+    ('Perch 2.0',        413.0, .1854, .4784, False,  22,   4, 'start'),
 ]
 
 # Gráfica 03 · Resumen 5 continentes (6 modelos, todos 3-view TTA)
@@ -165,17 +196,17 @@ def chart_ap(c):
                  'Macro AP por especie (más es mejor). Cinco sitios nunca usados para entrenar, misma TTA para todos.',
                  b, 'WABAD v4 · 5.48 h · especies con ≥3 ventanas · v9 Dual empata en AP media (0.538) y gana en 3 de 5 sitios')
 
-# ------------------------------------------------------------------ 2 · tamaño vs F1 (5 continentes, Pocket 182 MB real)
-def chart_size(c):
+# ------------------------------------------------------------------ 2, 5, 6 · tamaño vs métrica (5 continentes, Pocket 182 MB real)
+def _chart_size_metric(c, rows, ymin, ymax, yticks, ylabel, subfmt, eyebrow, title, sub, note):
     x0, x1, y0, y1 = 220, 1450, 300, 695   # y0 arriba
-    lmin, lmax, fmin, fmax = math.log10(110), math.log10(1000), .05, .48
+    lmin, lmax = math.log10(110), math.log10(1000)
     sx = lambda mb: x0 + (math.log10(mb) - lmin) / (lmax - lmin) * (x1 - x0)
-    sy = lambda f1: y1 - (f1 - fmin) / (fmax - fmin) * (y1 - y0)
+    sy = lambda v:  y1 - (v - ymin) / (ymax - ymin) * (y1 - y0)
     b = ''
     zx = sx(210)   # zona «≤ 200 MB sin conexión»
     b += f'<rect x="{x0}" y="{y0 - 20}" width="{zx - x0:.1f}" height="{y1 - y0 + 20}" fill="{c["p"]}" fill-opacity=".08"/>'
     b += t('≤ 200 MB sin conexión', x0 + 14, y0 + 6, 15.5, c['p'], 700, .4, op=.9)
-    for v in [.1, .2, .3, .4]:
+    for v in yticks:
         y = sy(v)
         b += f'<path d="M{x0} {y:.1f}H{x1}" stroke="{c["ink"]}" stroke-opacity=".12"/>'
         b += t(f'{v:.2f}', x0 - 16, y + 6, 16, c['ink'], 500, 0, 'end', op=.55)
@@ -184,25 +215,50 @@ def chart_size(c):
         b += t(f'{mb} MB' if mb < 1000 else '1 GB', x, y1 + 32, 16, c['ink'], 500, 0, 'middle', op=.55)
         b += f'<path d="M{x:.1f} {y1}v6" stroke="{c["ink"]}" stroke-opacity=".3"/>'
     b += f'<path d="M{x0} {y1}H{x1}" stroke="{c["ink"]}" stroke-opacity=".3"/>'
-    b += t('F1 por ventana (5 continentes)', x0 - 16, y0 - 34, 16, c['ink'], 700, 0, 'start', op=.7)
+    b += t(ylabel, x0 - 16, y0 - 34, 16, c['ink'], 700, 0, 'start', op=.7)
     b += t('Tamaño del modelo (escala logarítmica)', x1, y1 + 62, 16, c['ink'], 700, 0, 'end', op=.7)
 
-    # Línea punteada conectando mori. v1 PC -> mori. v1 Pocket
-    p_pk, p_pc = SIZE_F1[0], SIZE_F1[1]
+    # Línea punteada conectando mori. v1 PC -> mori. v1 Pocket (frontera de eficiencia)
+    p_pk, p_pc = rows[0], rows[1]
     b += (f'<path d="M{sx(p_pc[1]):.1f} {sy(p_pc[2]):.1f}L{sx(p_pk[1]):.1f} {sy(p_pk[2]):.1f}" '
           f'stroke="{c["p"]}" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="7 6"/>')
 
-    for name, mb, f1, ap, mori, dx, dy, anc in SIZE_F1:
-        x, y = sx(mb), sy(f1)
+    for name, mb, val, extra, mori, dx, dy, anc in rows:
+        x, y = sx(mb), sy(val)
         if mori:
             b += marker(c, MORI, x, y, 1.15 if 'Pocket' in name else .92)
         else:
             b += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{GRAY[c["key"]]}" stroke="{c["bg"]}" stroke-width="2"/>'
         b += t(name, x + dx, y + dy, 21 if mori else 18.5, c['ink'], 780 if mori else 600, 0, anc)
-        b += t(f'{mb:g} MB · F1 {f1:.3f} · AP {ap:.3f}', x + dx, y + dy + 23, 15, c['ink'], 500, 0, anc, op=.62)
-    return frame(c, 'MORI. V1 POCKET · 5 CONTINENTES', 'Más F1 en menos megas que los modelos completos',
-                 'Window F1 contra tamaño en 5 sitios no vistos (5.48 h, misma TTA). Arriba a la izquierda es mejor.',
-                 b, 'WABAD v4 · Pocket (182 MB INT8) y BirdSet XCL evaluados por sitio (~475 spp.) · BirdMAE crudo; resto + GeoV3')
+        b += t(subfmt(mb, val, extra), x + dx, y + dy + 23, 15, c['ink'], 500, 0, anc, op=.62)
+    return frame(c, eyebrow, title, sub, b, note)
+
+def chart_size(c):
+    return _chart_size_metric(
+        c, SIZE_F1, .05, .48, [.1, .2, .3, .4],
+        'F1 por ventana (5 continentes)', lambda mb, f1, ap: f'{mb:g} MB · F1 {f1:.3f} · AP {ap:.3f}',
+        'MORI. V1 POCKET · 5 CONTINENTES', 'Más F1 en menos megas que los modelos completos',
+        'Window F1 contra tamaño en 5 sitios no vistos (5.48 h, misma TTA). Arriba a la izquierda es mejor.',
+        'WABAD v4 · Pocket (182 MB INT8) y BirdSet XCL evaluados por sitio (~475 spp.) · BirdMAE crudo; resto + GeoV3',
+    )
+
+def chart_size_map(c):
+    return _chart_size_metric(
+        c, SIZE_MAP, .34, .58, [.35, .40, .45, .50, .55],
+        'Macro AP por especie (5 continentes)', lambda mb, ap, f1: f'{mb:g} MB · AP {ap:.3f} · F1 {f1:.3f}',
+        'MORI. V1 POCKET · PRECISIÓN SIN UMBRAL', 'Más Macro AP en 182 MB que en 345–413 MB',
+        'Macro AP (≥3 ventanas) contra tamaño en 5 continentes (5.48 h, misma TTA). Arriba a la izquierda es mejor.',
+        'WABAD v4 · métrica libre de umbral · Pocket (182 MB INT8) retiene 95.9 % del Macro AP del PC (~760 MB)',
+    )
+
+def chart_size_uap(c):
+    return _chart_size_metric(
+        c, SIZE_UAP, .14, .47, [.15, .25, .35, .45],
+        'Micro AP global (5 continentes)', lambda mb, uap, ap: f'{mb:g} MB · µAP {uap:.3f} · AP {ap:.3f}',
+        'MORI. V1 POCKET · PRECISIÓN SIN UMBRAL', 'Retiene el 97.7 % del Micro AP con 4.2× menos peso',
+        'Micro AP (µAP) contra tamaño en 5 continentes (5.48 h, misma TTA). Arriba a la izquierda es mejor.',
+        'WABAD v4 · métrica libre de umbral · Pocket y BirdSet XCL evaluados por sitio (~475 spp.) vs 1 500 cols en PC',
+    )
 
 # ------------------------------------------------------------------ 3 · resumen 5 continentes (6 modelos, múltiplos pequeños)
 def chart_summary(c):
@@ -242,7 +298,8 @@ def chart_packs(c):
                  b, 'Dual: Perch 2.0 + BirdNET+ V3.0 + Geomodel + cabeza v1 · ONNX opset 18 para ONNX Runtime Mobile y Python')
 
 CHARTS = [('01-ap-por-continente', chart_ap), ('02-tamano-vs-precision', chart_size),
-          ('03-resumen-5-continentes', chart_summary), ('04-paquetes-sin-conexion', chart_packs)]
+          ('03-resumen-5-continentes', chart_summary), ('04-paquetes-sin-conexion', chart_packs),
+          ('05-tamano-vs-macro-ap', chart_size_map), ('06-tamano-vs-micro-ap', chart_size_uap)]
 
 def main():
     quick = 'quick' in sys.argv
