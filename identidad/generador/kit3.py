@@ -139,7 +139,7 @@ STUDIO = dict(
     claim='Herramientas tranquilas para la vida diaria.|Ciencia abierta para el mundo real.',
     about='Somos un estudio independiente en México. Hacemos aplicaciones pequeñas y serenas para el día a día, y publicamos investigación abierta y reproducible en IA, física y matemáticas.',
     products=[('hibi.', 'Educación', 'La gestión de tus clases, sin el ruido. Alumnos, asistencia, calificaciones y pagos en un solo lugar para docentes independientes.', 'usehibi.pages.dev'),
-              ('zen.', 'Finanzas personales', 'Seguimiento del dinero claro y en calma.', ''),
+              ('zeni', 'Finanzas personales', 'Seguimiento del dinero claro y en calma.', ''),
               ('mori.', 'Naturaleza y bioacústica', 'Escucha, identifica, documenta. 11 377 especies, sin conexión con mori. v1 Pocket (182 MB). 100 % Apache-2.0.', 'github.com/almost-normal-labs/mori'),
               ('tomo.', 'Accesibilidad e IA local', 'Agente Android por voz 100 % sin conexión con aceleración en NPU Qualcomm Hexagon (807 ms por toque, APK de 43 MB).', 'github.com/almost-normal-labs/tomo')],
 )
@@ -564,14 +564,14 @@ Small, calm apps for everyday life, and open, reproducible AI, physics and mathe
 | App | Focus | |
 | :--- | :--- | :--- |
 | **`hibi.`** | Education | *Teaching, day by day.* Students, attendance, grades and payments for independent teachers. [usehibi.pages.dev](https://usehibi.pages.dev/) |
-| **`zen.`** | Personal finance | Calm, clear money tracking. |
+| **`zeni`** | Personal finance | Calm, clear money tracking. |
 | **`mori.`** | Nature & bioacoustics | *Listen. Identify. Document.* `11,377` global taxa, offline with `mori. v1 Pocket` (`182 MB`), 100% Apache-2.0. [Repository](https://github.com/almost-normal-labs/mori) |
 | **`tomo.`** | Accessibility & on-device AI | 100% offline Android voice GUI agent with Qualcomm Hexagon NPU acceleration (`807 ms` warm click, `43 MB` APK, zero root). [Repository](https://github.com/almost-normal-labs/tomo) |
 
 ### Open science
 
 - **mori. v1** — Learned `2 MB` expert-gated head over two open foundation models (`Perch 2.0 + BirdNET+ V3.0`), evaluated on 5 unseen sites across 5 continents with equal 3-view TTA: outperforms `Perch 2.0`, `BirdNET+ V3.0`, `BirdMAE (XCL)` and `ConvNeXT-Base (XCL)` (`0.541` Macro AP, `0.422` Window F1, `Apache-2.0`).
-- **mori. v1 Pocket** — The same stack offline as quantized ONNX (`INT8/FP16`, no PyTorch): `11,377` species in `182.4 MB` (`0.519` Macro AP, `0.388` Window F1 across 5 continents), ready for ONNX Runtime Mobile and Python.
+- **mori. v1 Pocket** — The same stack offline as quantized ONNX (`INT8/FP16`, no PyTorch): `11,377` species in `182.4 MB` (`0.519` Macro AP, `0.388` Window F1 across 5 continents), ready for ONNX Runtime Mobile and Python. [Weights on Hugging Face](https://huggingface.co/almost-normal-labs/mori-v1-pocket-global)
 - **DK-PINN (PM₂.₅ optical physics)** — Complementary-kernel Mie-scattering deconvolution breaking the rank-1 submicron aliasing barrier in low-cost air-quality sensors.
 - **Formal mathematics (Lean 4)** — Machine-verified supercongruences conjectured by Peter Bala. [bala-supercongruences](https://github.com/erickxsan/bala-supercongruences)
 

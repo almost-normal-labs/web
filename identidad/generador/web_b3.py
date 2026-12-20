@@ -9,8 +9,8 @@ que corten la página y las aplicaciones van antes que la explicación de la mar
 - cinta de palabras que corre más rápido cuando haces scroll (una sola palabra en amarillo: la excepción);
 - cifras que se imprimen en registro al bajar;
 - visualizaciones que responden sin carteles que lo expliquen: el canto sigue al puntero, las partículas se
-  apartan y estallan al tocar, zen. se calma y Pascal cambia de módulo al hacer clic;
-- hibi. y zen. con su identidad real (familia «Sello sereno»: washi, sumi, sello bermellón, jade y ocre);
+  apartan y estallan al tocar, zeni se calma y Pascal cambia de módulo al hacer clic;
+- hibi. y zeni con su identidad real (familia «Sello sereno»: washi, sumi, sello bermellón, jade y ocre);
 - en el estudio, la segunda tinta del símbolo sigue al puntero;
 - el pie tiene hilos que se abren al pasar el cursor.
 """
@@ -50,7 +50,7 @@ STYLE = STYLE2 + r"""
 .bench-grid img{display:block;width:100%;height:auto}
 .bench-grid figcaption{padding:12px 16px;font-size:14px;opacity:.78;border-top:1px solid var(--line)}
 .research .viz:has([data-k=pascal]){cursor:pointer}
-/* hibi. y zen.: familia «Sello sereno» (washi, sumi, una nota bermellón; jade y ocre para datos) */
+/* hibi. y zeni: familia «Sello sereno» (washi, sumi, una nota bermellón; jade y ocre para datos) */
 .seal{position:absolute;left:6%;top:8%;width:11%;height:auto;z-index:1}
 #hibi .cal{inset:14% 8% 12% 24%;gap:clamp(5px,.7vw,10px)}
 #hibi .cal span{border-radius:6px;transform:none;background:transparent;box-shadow:inset 0 0 0 1.5px #E8DFCF;transition:background .3s,box-shadow .3s}
@@ -105,7 +105,7 @@ VIZ.pascal=(c,x)=>{const mods=[7,3,5,11];let mi=0,t=RM?99:3.5;
   x.globalCompositeOperation='source-over';x.fillStyle='#0B0A26';x.fillRect(0,0,W,H);let row=[1];
   for(let n=0;n<rows;n++){for(let j=0;j<=n;j++){const v=row[j]%m;if(v){x.fillStyle=v===1?C.p:v===m-1?C.s:(v%2?C.mix:C.a);x.fillRect(ox+(j-n/2)*s-s*.45,oy+n*s,s*.9,s*.9)}}
    const nr=[1];for(let j=1;j<=n;j++)nr.push((row[j-1]+row[j])%m);nr.push(1);row=nr}}}};
-// zen.: papel kraft, curva en jade, presupuesto en ocre y una sola nota bermellón
+// zeni: papel kraft, curva en jade, presupuesto en ocre y una sola nota bermellón
 VIZ.zen=(c,x)=>{let t=0,a=1;return{step(dt){t+=dt*.5;a=lerp(a,c._m.in?.35:1,.04)},draw(){const W=c.W,H=c.H,L=W*.08,R=W*.9,B=H*.86,pts=[];x.clearRect(0,0,W,H);
   for(let i=0;i<=60;i++){const u=i/60;pts.push([L+u*(R-L),H*.64-Math.sin(u*9+t*.7)*H*.07*a*(1-u*.7)-u*H*.16])}
   x.strokeStyle='#D8CDB8';x.lineWidth=1.5;x.beginPath();x.moveTo(L,B);x.lineTo(R,B);x.stroke();
@@ -165,7 +165,8 @@ MARCAS = Path(__file__).with_name('marcas')
 
 def seal(name):
     """Sello de la app (familia hibi) en línea, sin título para que no se lea dos veces."""
-    svg = (MARCAS / f'{name}-sello.svg').read_text(encoding='utf-8')
+    archivo = 'zeni-mon.svg' if name == 'zeni' else f'{name}-sello.svg'
+    svg = (MARCAS / archivo).read_text(encoding='utf-8').strip()
     svg = re.sub(r'<title>.*?</title>', '', svg)
     svg = re.sub(r'<defs>.*?</defs>', '', svg).replace(' filter="url(#tinta)"', '')
     return svg.replace('<svg ', '<svg class="seal" aria-hidden="true" ', 1).replace(' role="img"', '').replace(' aria-label="Hibi"', '').replace(' aria-label="zeni"', '')
@@ -211,11 +212,11 @@ def build():
         research.append(f"""<article class="research">
  <figure class="viz" aria-label="{caption}"><canvas data-k="{kind}" aria-hidden="true"></canvas>{extra}</figure>
  <header><p class="topic">{topic}</p><h3>{esc(title)}</h3></header>
- <div><p>{esc(description)}</p>{link(action, 'textlink') if action else ''}</div></article>""")
+ <div><p>{esc(description)}</p><div class="acts">{link(action, 'textlink') if action else ''}{'<a class="textlink" href="https://huggingface.co/almost-normal-labs/mori-v1-pocket-global" rel="noopener">Pesos en Hugging Face <span aria-hidden="true">→</span></a>' if kind == 'osc' else ''}</div></div></article>""")
     figs = '<div class="figs">' + ''.join(
         f'<div class="fig"><b class="num"><span class="k2" aria-hidden="true">{esc(n).replace(" ", "&nbsp;")}</span>'
         f'<span class="k1">{esc(n).replace(" ", "&nbsp;")}</span></b><p>{esc(d)}</p></div>' for n, d in FIGS) + '</div>'
-    words = ['hibi.', 'zen.', 'mori.', 'tomo.', 'bioacústica', 'calidad del aire', 'matemáticas', 'ciencia abierta', 'casi normal']
+    words = ['hibi.', 'zeni', 'mori.', 'tomo.', 'bioacústica', 'calidad del aire', 'matemáticas', 'ciencia abierta', 'casi normal']
     tape = ''.join(f'<span{" class=\"one\"" if w == "casi normal" else ""}>{esc(w)}</span>{mark(22, False)}' for w in words)
     lab = ''.join(f'<a href="{url}"><h3>{esc(title)} ↗</h3><p>{esc(desc)}</p></a>' for title, desc, url in LAB)
     body = head('Almost Normal Labs · Aplicaciones e investigación abierta',
