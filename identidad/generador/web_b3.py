@@ -212,7 +212,7 @@ def build():
         research.append(f"""<article class="research">
  <figure class="viz" aria-label="{caption}"><canvas data-k="{kind}" aria-hidden="true"></canvas>{extra}</figure>
  <header><p class="topic">{topic}</p><h3>{esc(title)}</h3></header>
- <div><p>{esc(description)}</p><div class="acts">{link(action, 'textlink') if action else ''}{'<a class="textlink" href="https://huggingface.co/almost-normal-labs/mori-v1-pocket-global" rel="noopener">Pesos en Hugging Face <span aria-hidden="true">→</span></a>' if kind == 'osc' else ''}</div></div></article>""")
+ <div><p>{esc(description)}</p><div class="acts">{link(action, 'textlink') if action else ''}{'<a class="textlink" href="https://huggingface.co/almost-normal-labs/mori-v1-pocket-global" rel="noopener">Hugging Face <span aria-hidden="true">→</span></a><a class="textlink" href="https://doi.org/10.5281/zenodo.25435501" rel="noopener">DOI Zenodo <span aria-hidden="true">→</span></a>' if kind == 'osc' else ''}</div></div></article>""")
     figs = '<div class="figs">' + ''.join(
         f'<div class="fig"><b class="num"><span class="k2" aria-hidden="true">{esc(n).replace(" ", "&nbsp;")}</span>'
         f'<span class="k1">{esc(n).replace(" ", "&nbsp;")}</span></b><p>{esc(d)}</p></div>' for n, d in FIGS) + '</div>'

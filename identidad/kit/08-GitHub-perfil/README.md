@@ -18,7 +18,7 @@ Small, calm apps for everyday life, and open, reproducible AI, physics and mathe
 ### Open science
 
 - **mori. v1** — Learned `2 MB` expert-gated head over two open foundation models (`Perch 2.0 + BirdNET+ V3.0`), evaluated on 5 unseen sites across 5 continents with equal 3-view TTA: outperforms `Perch 2.0`, `BirdNET+ V3.0`, `BirdMAE (XCL)` and `ConvNeXT-Base (XCL)` (`0.541` Macro AP, `0.422` Window F1, `Apache-2.0`).
-- **mori. v1 Pocket** — The same stack offline as quantized ONNX (`INT8/FP16`, no PyTorch): `11,377` species in `182.4 MB` (`0.519` Macro AP, `0.388` Window F1 across 5 continents), ready for ONNX Runtime Mobile and Python. [Weights on Hugging Face](https://huggingface.co/almost-normal-labs/mori-v1-pocket-global)
+- **mori. v1 Pocket** — The same stack offline as quantized ONNX (`INT8/FP16`, no PyTorch): `11,377` species in `182.4 MB` (`0.519` Macro AP, `0.388` Window F1 across 5 continents), ready for ONNX Runtime Mobile and Python. [Hugging Face](https://huggingface.co/almost-normal-labs/mori-v1-pocket-global) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25435501)
 - **DK-PINN (PM₂.₅ optical physics)** — Complementary-kernel Mie-scattering deconvolution breaking the rank-1 submicron aliasing barrier in low-cost air-quality sensors.
 - **Formal mathematics (Lean 4)** — Machine-verified supercongruences conjectured by Peter Bala. [bala-supercongruences](https://github.com/erickxsan/bala-supercongruences)
 
