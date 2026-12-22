@@ -1,0 +1,32 @@
+===CSS===
+.pie.suelta{display:block!important}.pie.suelta h3{font-size:clamp(58px,6.6vw,112px)}
+#aire{--c:#9ED8F0;--t:#17123F;--x:#2F4BFF}#aire .arte{min-height:340px}
+#aire .a{left:calc(var(--ux) + 22px);top:calc(var(--uy) - 20px)}#aire .b{right:6%;bottom:12%}
+#primos{--c:#FFD23F;--t:#17123F;--x:#FF4F2E}#primos .arte{padding:calc(var(--q) + 16px) var(--q) var(--q);display:flex;flex-direction:column;justify-content:center;gap:18px}
+#impostor{--c:#17123F;--t:#F6F1E8;--x:#FFD23F}#impostor .arte{padding:calc(var(--q) + 8px) var(--q) var(--q);display:flex;flex-direction:column;justify-content:center;gap:18px}
+#estudio{--c:#FFFCF4;--t:#17123F;--x:#FF5AA8}#estudio .arte{display:grid;place-items:center;padding:var(--q)}#estudio .tintas{width:min(100%,430px)}
+footer{padding-top:clamp(72px,8vw,130px)}
+@media(max-width:700px){#primos .fichas{--fc:9;--fa:.62}#impostor .caras{--cc:5}}
+===PLIEGO===
+  <article class="lamina corta" id="aire">
+   <div class="arte"><div class="pelo"><span class="a">Partícula fina<br>2.5 micras</span><span class="b">Un cabello<br>70 micras</span></div></div>
+   <div class="pie suelta"><h3>aire</h3><p>Lo que más nos cuesta ver es lo que respiramos. Los sensores baratos confunden las partículas más finas; estudiamos cómo distinguirlas con la física de la luz.</p><span class="sale">Investigación en curso</span></div>
+  </article>
+  <article class="lamina ancha" id="primos">
+   <div class="arte"><div></div><p class="dice" aria-live="polite">Toca una ficha.</p></div>
+   <div class="pie suelta"><h3>primos</h3><div><p>Una regla sobre los números primos parecía cumplirse siempre. Demostramos que se cumple del 5 en adelante. En el 3, no.</p>
+   <a class="e" href="https://github.com/erickxsan/bala-supercongruences">Ver la demostración<svg aria-hidden="true"><use href="#sale"/></svg></a></div></div>
+  </article>
+  <article class="lamina ancha" id="impostor">
+   <div class="arte"><div></div><p class="dice" aria-live="polite"></p></div>
+   <div class="pie suelta"><h3>impostor</h3><p>El Impostor Mexa: un juego de fiesta para un solo celular, con palabras bien mexicanas.</p>
+   <a class="e" href="https://erickxsan.github.io/impostor-mexa/">Jugar<svg aria-hidden="true"><use href="#sale"/></svg></a></div>
+  </article>
+  <article class="lamina corta" id="estudio">
+   <div class="arte"><svg class="tintas" viewBox="-4 0 132 88" role="img" aria-label="Símbolo de Almost Normal Labs"><use href="#onda" fill="#2F4BFF"/><use class="rosa" href="#onda" fill="#FF5AA8"/><g clip-path="url(#co)"><use class="rosa" href="#onda" fill="#2F1AA8"/></g></svg></div>
+   <div class="pie suelta"><h3>nosotros</h3><p>Un estudio independiente en México. Erick Sandoval Flores diseña, programa e investiga.</p>
+   <a class="e" href="https://github.com/almost-normal-labs">Ver todo en GitHub<svg aria-hidden="true"><use href="#sale"/></svg></a></div>
+  </article>
+===HTML===
+===JS===
+cabello($('#aire .pelo'));fichas($('#primos .arte div'),$('#primos .dice'));caras($('#impostor .arte div'),$('#impostor .dice'));sigue($('#estudio .tintas'),$('#estudio'));

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><title>Lotería Almost Normal</title>
+<meta name="claude:search" content="Sitio de Almost Normal Labs como una lotería mexicana: ocho cartas ilustradas, una por proyecto, con su dicho. Se tocan, se gritan al azar y se marcan con frijolitos. Rosa mexicano, cartas color crema. Página de estudio, portafolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../../favicon.svg">
+<style>
+@font-face{font-family:Capra;src:url(fuentes/caprasimo.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-weight:100 900;src:url(../../fonts/albert-sans-latin.woff2) format('woff2')}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#D9006C;color:#FFF3D9;font:18px/1.5 'Albert Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color-scheme:light}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,.nom{font-family:Capra,'Cooper Black',serif;font-weight:400;line-height:.95;letter-spacing:-.015em}
+:focus-visible{outline:3px solid #FFD23F;outline-offset:4px}
+.mesa{min-height:100svh;display:grid;grid-template-columns:minmax(280px,4fr) minmax(0,8fr);gap:clamp(28px,4vw,72px);padding:clamp(20px,2.6vw,44px);align-items:stretch}
+.izq{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.marca{font-weight:760;color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:-.02em}.marca svg{width:46px}
+h1{font-size:clamp(54px,6.600vw,124px);margin-bottom:.32em}.izq p{font-size:clamp(18px,1.450vw,22px);line-height:1.42;max-width:24em}
+.bt{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:99px;background:#FFD23F;color:#3A0A24;font-weight:780;font-size:19px;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}.bt:hover{transform:rotate(-2deg) scale(1.04)}
+.pie{font-size:16px;display:flex;gap:6px 20px;flex-wrap:wrap}.pie a{color:inherit;text-underline-offset:4px}
+.tabla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,18px);align-content:center;max-width:calc((100svh - 80px)*1.36);width:100%;margin:auto}
+.carta{position:relative;display:flex;flex-direction:column;background:#FFF3D9;color:#3A0A24;border-radius:clamp(8px,.9vw,14px);padding:clamp(6px,.62vw,10px);aspect-ratio:.66;text-align:center;box-shadow:0 2px 0 #9C004D,0 10px 20px -8px #5d002f88;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+button.carta:hover{transform:translateY(-8px) rotate(var(--g,1.5deg))}.carta:nth-child(even){--g:-1.5deg}
+.carta .cu{flex:1;position:relative;border-radius:clamp(4px,.5vw,8px);overflow:hidden;min-height:0;background:var(--f)}.carta .cu svg{position:absolute;inset:0;width:100%;height:100%}
+.carta .num{position:absolute;left:.5em;top:.28em;z-index:1;font-family:Capra;font-size:clamp(20px,1.900vw,32px);line-height:1;color:#FFF3D9}
+.carta .nom{font-size:clamp(18px,1.720vw,30px);padding:.42em 0 .26em;white-space:nowrap}
+.frijol{position:absolute;left:52%;top:46%;width:26%;transform:rotate(-24deg);animation:cae .4s cubic-bezier(.3,1.6,.5,1)}@keyframes cae{from{transform:translateY(-120px) rotate(60deg);opacity:0}}
+dialog{border:0;padding:0;background:none;color:inherit;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;overflow:auto}dialog::backdrop{background:#3A0A24}
+.ver{min-height:100%;display:grid;grid-template-columns:auto minmax(0,30em);justify-content:center;align-items:center;gap:clamp(28px,5vw,96px);padding:clamp(20px,4vw,64px)}
+.ver .carta{width:min(34vw,calc((100dvh - 90px)*.66),470px);--k:1;padding:14px;border-radius:22px;animation:saca .55s cubic-bezier(.3,1.35,.4,1)}.ver .num{font-size:clamp(34px,4vw,60px)}.ver .nom{font-size:clamp(34px,3.700vw,60px)}.ver .num{left:.7em;top:.62em}
+@keyframes saca{from{transform:translateY(60px) rotate(-14deg) scale(.7);opacity:0}}
+.ver h2{font-size:clamp(36px,4.200vw,70px);margin-bottom:.5em;text-wrap:balance}.ver .que{font-weight:760;color:#FFD23F;margin-bottom:4px}.ver .t{font-size:clamp(19px,1.500vw,23px);line-height:1.42;margin-bottom:30px}
+.acc{display:flex;gap:12px;flex-wrap:wrap}.bt.li{background:none;color:#FFF3D9;box-shadow:inset 0 0 0 2px #FFF3D9}.x{position:fixed;right:18px;top:18px;width:52px;height:52px;border-radius:50%;background:#FFF3D9;color:#3A0A24;display:grid;place-items:center}.x svg{width:22px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+@media(max-width:1000px){.mesa{grid-template-columns:minmax(0,1fr)}.tabla{max-width:760px;margin:0}h1{font-size:clamp(54px,13vw,110px)}}
+@media(max-width:700px){.tabla{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.carta .nom{font-size:clamp(20px,6vw,30px)}.carta .num{font-size:28px}.izq{gap:24px}.izq .marca{margin-bottom:8px}.pie{order:9}
+ .ver{grid-template-columns:minmax(0,1fr);align-content:start;gap:24px;padding:20px 20px 32px}.ver .carta{width:min(62vw,300px)}.ver .nom{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main class="mesa">
+ <div class="izq">
+  <a class="marca" href="#"><svg viewBox="0 6 122 76" aria-hidden="true"><path d="M2 28Q30 4 56 20T110 15V37Q83 59 56 42T2 50Z" fill="#FFF3D9"/><path d="M2 28Q30 4 56 20T110 15V37Q83 59 56 42T2 50Z" fill="#FFD23F" transform="translate(7 18)"/></svg>almost normal labs</a>
+  <div><h1>¡Corre<br>y se va!</h1><p>Somos un estudio independiente en México. Esta es nuestra lotería: ocho cartas con las apps, la ciencia y el juego que hacemos.</p><br><button class="bt" id="grita" type="button">Sacar una carta</button></div>
+  <div class="pie"><span id="van" aria-live="polite">Toca las cartas para ponerles un frijolito.</span></div>
+ </div>
+ <div class="tabla"></div>
+</main>
+<dialog aria-label="Carta"><div class="ver"></div><button class="x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></dialog>
+<script src="lib/datos.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),I='#17123F',O=(x,y,r=5,c=I)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const rayos=(c,n=16,x=100,y=135)=>`<g fill="${c}">${Array.from({length:n},(_,i)=>`<path d="M${x} ${y}L${x-20} -160H${x+20}Z" transform="rotate(${i*360/n} ${x} ${y})"/>`).join('')}</g>`;
+const branq=(x,s)=>`<g transform="translate(${x} 104) scale(${s} 1)" fill="none" stroke="#C4245C" stroke-width="11" stroke-linecap="round"><path d="M0 0Q22-26 40-24M2 14Q28 2 46 10M0 28Q22 34 36 48"/></g>`;
+const C=[
+['hibi','La lista','«Nombre por nombre, nadie se me esconde.»','#1D6A5A',`<g transform="rotate(-6 100 135)"><rect x="42" y="50" width="122" height="172" rx="8" fill="#0F463B"/><rect x="36" y="44" width="122" height="172" rx="8" fill="#FFF3D9"/><rect x="72" y="32" width="50" height="24" rx="7" fill="#FFD23F"/>${[0,1,2,3,4].map(i=>`<path d="M54 ${82+i*26}h44" stroke="#17123F" stroke-width="7" stroke-linecap="round"/>`+(i===2?`<circle cx="136" cy="${82+i*26}" r="10" fill="#D9472C"/>`:`<path d="M126 ${82+i*26}l8 8 14-16" fill="none" stroke="#1D6A5A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`)).join('')}</g>`],
+['zeni','La moneda','«No por mucho gastar amanece más temprano.»','#F2A93B',rayos('#F7C15F')+`<path d="M46 98 52 34 92 58ZM154 98 148 34 108 58Z" fill="#C93A22"/><circle cx="104" cy="142" r="72" fill="#8E2412"/><circle cx="100" cy="136" r="72" fill="#D9472C"/><circle cx="100" cy="136" r="59" fill="none" stroke="#FFF3D9" stroke-width="4.500"/><rect x="80" y="116" width="40" height="40" rx="5" fill="#FFF3D9"/>`],
+['mori','El pájaro','«Dime cómo cantas y te diré quién eres.»','#79CBE8',`<path d="M-10 236Q80 206 210 214V228Q90 222-10 254Z" fill="#17123F"/><path d="M150 214Q168 176 196 180Q186 212 150 216Z" fill="#1D6A5A"/><g transform="translate(6 78)">${PAJARO}</g><g fill="none" stroke="#17123F" stroke-width="5" stroke-linecap="round"><path d="M150 66V34l20-6v32"/></g>${O(143,67,8)}${O(163,61,8)}`],
+['tomo','El ajolote','«Tú nomás dime, que yo le pico.»','#2F4BFF',`<g fill="#5C74FF"><circle cx="34" cy="52" r="9"/><circle cx="58" cy="28" r="5"/><circle cx="172" cy="40" r="7"/><circle cx="24" cy="206" r="6"/></g>${branq(150,1)}${branq(50,-1)}<path d="M66 156Q60 226 92 236H110Q142 226 134 156Z" fill="#FF9DBB"/><path d="M130 206Q178 214 168 246Q140 254 118 232Z" fill="#F27BA2"/><ellipse cx="100" cy="122" rx="62" ry="50" fill="#FFB9CD"/>${O(76,116,7)}${O(124,116,7)}${O(78,113,2.400,'#fff')}${O(126,113,2.400,'#fff')}<path d="M84 134Q100 150 116 134" fill="none" stroke="#17123F" stroke-width="5" stroke-linecap="round"/><ellipse cx="62" cy="134" rx="9" ry="6" fill="#FF7FA6"/><ellipse cx="138" cy="134" rx="9" ry="6" fill="#FF7FA6"/><g transform="rotate(8 76 204)"><rect x="50" y="172" width="44" height="70" rx="8" fill="#17123F"/><rect x="55" y="179" width="34" height="54" rx="3" fill="#FFD23F"/></g><circle cx="98" cy="204" r="10" fill="#FFB9CD"/><circle cx="48" cy="214" r="10" fill="#FFB9CD"/>`],
+['aire','El aire','«El que no se ve, pero bien que se siente.»','#F58FB8',`<path d="M30 118A34 34 0 0 1 52 60A44 44 0 0 1 132 50A36 36 0 0 1 168 112A30 30 0 0 1 146 150H56A32 32 0 0 1 30 118Z" fill="#FFF3D9"/><path d="M66 92q8-8 16 0M112 92q8-8 16 0" fill="none" stroke="#17123F" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="112" r="10" fill="#F58FB8"/><circle cx="136" cy="112" r="10" fill="#F58FB8"/><circle cx="99" cy="122" r="11" fill="#17123F"/><g fill="none" stroke="#17123F" stroke-width="6" stroke-linecap="round"><path d="M98 164Q92 196 118 200T122 172"/><path d="M76 164Q62 224 108 228T160 214"/><path d="M52 166Q34 214 56 242"/></g>${[[150,184],[172,196],[88,252],[132,246],[30,190],[172,240]].map(p=>O(...p,4)).join('')}${O(146,166,6,'#FFD23F')}`],
+['primos','El tres','«No hay regla sin su tres.»','#FFD23F',rayos('#FFDF70',12)+`<path d="M74 206l-10 42m-14 2h16M122 206l12 40m-2 4h18" fill="none" stroke="#17123F" stroke-width="7" stroke-linecap="round"/><text x="104" y="214" font-family="Capra" font-size="210" text-anchor="middle" fill="#A8231B">3</text><text x="99" y="208" font-family="Capra" font-size="210" text-anchor="middle" fill="#E8432B">3</text><path d="M66 58 58 22 82 38 98 12 114 38 138 22 130 58Z" fill="#17123F"/>${O(58,22,5,'#FF5AA8')}${O(98,12,5,'#FF5AA8')}${O(138,22,5,'#FF5AA8')}`],
+['impostor','El impostor','«Aquí alguien no sabe, y no es el de junto.»','#2B1F73',`${[[26,60],[174,60],[26,214],[174,214]].map(([x,y])=>`<g opacity=".55">${O(x,y,24,'#5A4BC0')}${O(x-8,y-3,3)}${O(x+8,y-3,3)}<path d="M${x-9} ${y+7}q9 8 18 0" stroke="#17123F" stroke-width="3" fill="none" stroke-linecap="round"/></g>`).join('')}<circle cx="100" cy="138" r="62" fill="#FFF3D9"/><path d="M36 122Q68 98 100 116Q132 98 164 122Q160 152 128 150Q110 148 100 134Q90 148 72 150Q40 152 36 122Z" fill="#17123F"/><ellipse cx="74" cy="129" rx="13" ry="9" fill="#fff"/><ellipse cx="130" cy="129" rx="13" ry="9" fill="#fff"/>${O(82,129,6)}${O(138,129,6)}<path d="M82 172Q104 180 124 164" fill="none" stroke="#17123F" stroke-width="6" stroke-linecap="round"/><path d="M36 124Q14 132 10 150M164 124Q186 132 190 150" stroke="#17123F" stroke-width="6" fill="none" stroke-linecap="round"/>`],
+['estudio','El laboratorio','«Casi normal, pero nunca igual.»','#F2643D',`<path id="mz" d="M82 40V104L36 208Q28 232 54 232H146Q172 232 164 208L118 104V40Z" fill="#FFF3D9"/><clipPath id="mc"><path d="M82 40V104L36 208Q28 232 54 232H146Q172 232 164 208L118 104V40Z"/></clipPath><g clip-path="url(#mc)"><path d="M0 152Q50 128 100 150T200 146V250H0Z" fill="#2F4BFF"/><path d="M0 188Q50 164 100 186T200 182V250H0Z" fill="#FF5AA8"/></g><path d="M82 40V104L36 208Q28 232 54 232H146Q172 232 164 208L118 104V40" fill="none" stroke="#17123F" stroke-width="7" stroke-linejoin="round"/><path d="M72 38h56" stroke="#17123F" stroke-width="11" stroke-linecap="round"/>${O(96,128,6,'#2F4BFF')}${O(108,96,4,'#2F4BFF')}${O(100,20,7,'#FFD23F')}`]];
+const dato=k=>COSAS.find(c=>c.k===k),cara=(c,i)=>`<span class="num">${i+1}</span><span class="cu" style="--f:${c[3]}"><svg viewBox="0 0 200 262" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${c[4]}</svg></span><span class="nom">${c[1]}</span>`;
+const T=$('.tabla'),D=$('dialog'),V=$('.ver'),vistas=new Set();let ultima=-1;
+C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='carta';b.ariaLabel=`${c[1]}: ${dato(c[0]).n}`;b.innerHTML=cara(c,i);b.onclick=()=>abre(i);T.append(b)});
+const abre=i=>{ultima=i;const c=C[i],d=dato(c[0]);V.innerHTML=`<div class="carta">${cara(c,i)}</div><div><h2>${c[2]}</h2><p class="que">${d.n==='nosotros'?'':d.n+' '}${d.n==='nosotros'?d.que:'· '+d.que}</p><p class="t">${d.t}</p><div class="acc">${d.l?`<a class="bt" href="${d.l[1]}">${d.l[0]}</a>`:''}<button class="bt li" type="button">Otra carta</button></div></div>`;V.querySelector('.li').onclick=saca;if(!D.open)D.showModal();
+ if(!vistas.has(i)){vistas.add(i);T.children[i].insertAdjacentHTML('beforeend','<svg class="frijol" viewBox="0 0 60 40" aria-hidden="true"><path d="M8 24C2 8 18 0 32 5C46 0 60 10 55 24C50 38 36 36 30 28C24 38 12 36 8 24Z" fill="#5B1F14"/><path d="M14 14Q20 8 28 10" stroke="#B4694F" stroke-width="4" stroke-linecap="round" fill="none"/></svg>')}
+ const n=vistas.size;$('#van').textContent=n===8?'¡Buena! Ya viste todas las cartas.':`Llevas ${n} de 8 frijolitos.`;if(n===8)$('h1').innerHTML='¡Buena!<br>Ganaste.'};
+const saca=()=>{const f=C.map((_,i)=>i).filter(i=>!vistas.has(i)),q=f.length?f:C.map((_,i)=>i).filter(i=>i!==ultima);abre(q[Math.floor(Math.random()*q.length)])};
+$('#grita').onclick=saca;$('.x').onclick=()=>D.close();D.onclick=e=>{if(e.target===D||e.target===V)D.close()};
+}
+</script></body></html>

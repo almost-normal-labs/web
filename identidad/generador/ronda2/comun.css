@@ -1,0 +1,19 @@
+/* piezas compartidas de las versiones sobre la página actual */
+.pajaro{overflow:visible}.pajaro .c1{fill:var(--c1,#2F4BFF)}.pajaro .c2{fill:var(--c2,#2F1AA8)}.pajaro .c3{fill:var(--c3,#FFD23F)}.pajaro .c4{fill:var(--c4,#17123F)}.pajaro .pat{fill:none;stroke:var(--c4,#17123F);stroke-width:3.4;stroke-linecap:round}
+.pajaro .pico-a{transform-origin:176px 50px;transition:transform .12s}.canta .pico-a{animation:pico .18s alternate infinite}
+@keyframes pico{to{transform:rotate(-16deg)}}
+.fichas{display:grid;grid-template-columns:repeat(var(--fc,13),minmax(0,1fr));gap:clamp(10px,1.3vw,20px) clamp(4px,.55vw,9px);width:100%}
+.fichas button{aspect-ratio:var(--fa,.42);border-radius:clamp(5px,.6vw,9px);background:var(--fb,#17123F);color:var(--ft,#fff);font-weight:760;font-size:clamp(13px,1.35vw,21px);letter-spacing:-.03em;display:flex;justify-content:center;padding-top:14%;transition:transform .35s cubic-bezier(.3,1.7,.5,1);-webkit-tap-highlight-color:transparent}
+.fichas button:hover{transform:translateY(-7%)}.fichas button.salta{animation:salta .45s cubic-bezier(.3,0,.4,1)}
+@keyframes salta{40%{transform:translateY(-22%)}}
+.fichas .una{background:var(--fx,#FF4F2E);color:#fff;transform:rotate(-13deg);transform-origin:0 100%;margin-left:0}.fichas .una:hover{transform:rotate(-19deg)}
+.dice{font-weight:700;min-height:1.5em}
+.caras{display:grid;grid-template-columns:repeat(var(--cc,6),minmax(0,1fr));gap:clamp(8px,1.2vw,18px);width:100%}
+.caras button{-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}.caras button:hover{transform:scale(1.07)}
+.caras svg{width:100%;display:block}.caras .no{animation:no .3s}@keyframes no{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.caras .f{fill:#F6F1E8}.caras .ya .f{fill:#FFD23F}.caras .t{fill:#17123F}.caras .l{fill:none;stroke:#17123F;stroke-width:5;stroke-linecap:round}
+.pelo{position:absolute;inset:0;touch-action:pan-y}.pelo canvas{position:absolute;inset:0;width:100%;height:100%}
+.pelo span{position:absolute;font-weight:700;font-size:clamp(15px,1.25vw,18px);line-height:1.2;pointer-events:none;background:var(--c,#9ED8F0);padding:5px 9px;border-radius:6px;margin:-5px -9px;z-index:1}
+.boton-l{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:720;text-decoration:none;transition:transform .2s}.boton-l:hover{transform:translateY(-2px)}
+.boton-l svg{width:.72em;height:.72em;fill:none;stroke:currentColor;stroke-width:2.6}
+.tintas{width:100%;overflow:visible}.tintas .rosa{transform:translate(calc(var(--ox,7)*1px),calc(var(--oy,18)*1px))}

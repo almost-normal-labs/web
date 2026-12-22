@@ -1,0 +1,41 @@
+===CSS===
+#investigacion{padding-inline:0}#investigacion .cab{padding-inline:var(--m)}
+.preg{border-top:2px solid var(--ink)}.preg:last-child{border-bottom:2px solid var(--ink)}
+.preg>button{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;text-align:left;padding:clamp(18px,2.2vw,34px) var(--m);font-size:clamp(30px,5.300vw,86px);font-weight:860;letter-spacing:-.05em;line-height:.98;text-wrap:balance}
+.preg>button i{flex:none;width:.5em;height:.5em;position:relative;transition:transform .4s}.preg>button i::before,.preg>button i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .06em);height:.12em;background:currentColor;border-radius:1em}.preg>button i::after{transform:rotate(90deg);transition:transform .4s}
+.preg.ab>button i::after{transform:none}
+.preg .caja{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.4,0,.1,1)}.preg.ab .caja{grid-template-rows:1fr}
+.preg .den{overflow:hidden;visibility:hidden;transition:visibility .6s}.preg.ab .den{visibility:visible}
+.preg{background:var(--k,transparent);background-size:100% 0;transition:background-color .4s,color .4s}.preg.ab{background-color:var(--c);color:var(--t)}
+.preg .dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(36px,6vw,110px);padding:clamp(8px,1vw,16px) var(--m) clamp(36px,4.400vw,72px);align-items:start}
+.preg .dos p{font-size:clamp(19px,1.700vw,26px);line-height:1.38;letter-spacing:-.012em}.preg .dos p+p{margin-top:.8em}.preg .ve{position:relative;height:clamp(300px,30vw,470px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.preg .ve .dice{font-size:18px;letter-spacing:0}
+.q1{--c:#FF5AA8;--t:#17123F}.q2{--c:#9ED8F0;--t:#17123F}.q3{--c:#FFD23F;--t:#17123F}.q4{--c:#17123F;--t:#F6F1E8}
+.q1 .ve{flex-direction:row;align-items:center;justify-content:flex-start;gap:24px}.q1 .pajaro{width:min(62%,430px)}.q1 .son{width:36%}.q1 .son path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;opacity:.35}.q1 .canta+.son path{animation:sale1 .45s infinite alternate}.q1 .son path:nth-child(2){animation-delay:.12s!important}.q1 .son path:nth-child(3){animation-delay:.24s!important}
+@keyframes sale1{to{opacity:1}}
+.q2 .ve{margin:0 calc(var(--m)*-1) calc(clamp(36px,4.400vw,72px)*-1) 0;height:clamp(320px,34vw,540px)}.q2 .a{left:calc(var(--ux) + 22px);top:calc(var(--uy) - 20px)}.q2 .b{right:8%;bottom:14%}
+.q4 .caras{--cc:6}
+.cierre{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(40px,6vw,110px);align-items:center}
+.cierre .tintas{max-width:420px}.cierre p{font-size:clamp(28px,3.600vw,58px);font-weight:760;letter-spacing:-.04em;line-height:1.06;margin-bottom:28px;text-wrap:balance}
+@media(max-width:800px){.preg .dos,.cierre{grid-template-columns:minmax(0,1fr)}.q2 .ve{margin-left:calc(var(--m)*-1)}.q3 .fichas{--fc:9;--fa:.62}.q3 .ve,.q4 .ve{height:auto}.cierre .tintas{max-width:260px}}
+===PLIEGO===
+===HTML===
+<section id="investigacion">
+ <div class="cab"><h2>También hacemos preguntas</h2></div>
+ <div class="preg q1 ab"><button type="button" aria-expanded="true">¿Qué pájaro está cantando?<i></i></button><div class="caja"><div class="den"><div class="dos">
+  <div><p>mori. escucha una grabación y te dice qué especie es, entre 11&nbsp;377.</p><p>La probamos en cinco lugares que no conocía, uno por continente. En todos acertó más que los dos modelos abiertos sobre los que está construida.</p><div><a class="e" href="https://github.com/almost-normal-labs/mori">Cómo funciona<svg aria-hidden="true"><use href="#sale"/></svg></a> &nbsp; <a class="e" href="https://huggingface.co/almost-normal-labs/mori-v1-pocket-global">Descargar el modelo<svg aria-hidden="true"><use href="#sale"/></svg></a></div></div>
+  <button class="ve" type="button" aria-label="Oír al pájaro"><svg class="pajaro" aria-hidden="true"></svg><svg class="son" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 40Q26 60 14 80M44 24Q66 60 44 96M74 8Q106 60 74 112"/><path d="M44 24Q66 60 44 96"/><path d="M74 8Q106 60 74 112"/></svg></button></div></div></div></div>
+ <div class="preg q2"><button type="button" aria-expanded="false">¿Qué estamos respirando?<i></i></button><div class="caja"><div class="den"><div class="dos">
+  <div><p>En el grueso de un cabello caben 28 partículas finas, una junto a otra. Los sensores baratos las confunden con otras más grandes.</p><p>Estudiamos cómo distinguirlas con la física de la luz, para que medir bien el aire no cueste tanto.</p></div>
+  <div class="ve"><div class="pelo"><span class="a">Partícula fina<br>2.5 micras</span><span class="b">Un cabello<br>70 micras</span></div></div></div></div></div></div>
+ <div class="preg q3"><button type="button" aria-expanded="false">¿Y si una regla falla una sola vez?<i></i></button><div class="caja"><div class="den"><div class="dos">
+  <div><p>Una regla sobre los números primos, propuesta por Peter Bala, parecía cumplirse siempre.</p><p>Demostramos que se cumple del 5 en adelante y encontramos que en el 3 falla. Un programa revisó cada paso.</p><a class="e" href="https://github.com/erickxsan/bala-supercongruences">Ver la demostración<svg aria-hidden="true"><use href="#sale"/></svg></a></div>
+  <div class="ve"><div></div><p class="dice" aria-live="polite">Toca una ficha.</p></div></div></div></div></div>
+ <div class="preg q4"><button type="button" aria-expanded="false">¿Quién es el impostor?<i></i></button><div class="caja"><div class="den"><div class="dos">
+  <div><p>No todo es ciencia. El Impostor Mexa es un juego de fiesta para un solo celular, con palabras bien mexicanas.</p><a class="e" href="https://erickxsan.github.io/impostor-mexa/">Jugar<svg aria-hidden="true"><use href="#sale"/></svg></a></div>
+  <div class="ve"><div></div><p class="dice" aria-live="polite"></p></div></div></div></div></div>
+</section>
+<section id="estudio"><div class="cierre"><svg class="tintas" viewBox="-4 0 132 88" role="img" aria-label="Símbolo de Almost Normal Labs"><use href="#onda" fill="#2F4BFF"/><use class="rosa" href="#onda" fill="#FF5AA8"/><g clip-path="url(#co)"><use class="rosa" href="#onda" fill="#2F1AA8"/></g></svg><div><p>Detrás de todo esto está Erick Sandoval Flores, desde México.</p><a class="boton-l" href="https://github.com/almost-normal-labs">Ver el trabajo en GitHub<svg aria-hidden="true"><use href="#sale"/></svg></a></div></div></section>
+===JS===
+$$('.preg>button').forEach(b=>b.onclick=()=>{const p=b.parentElement,ya=p.classList.contains('ab');$$('.preg').forEach(q=>{q.classList.remove('ab');$('button',q).ariaExpanded=false});if(!ya){p.classList.add('ab');b.ariaExpanded=true}});
+$('.q1 .ve').onclick=()=>canta1($('.q1 .pajaro'));cabello($('.q2 .pelo'));fichas($('.q3 .ve div'),$('.q3 .dice'));caras($('.q4 .ve div'),$('.q4 .dice'));sigue($('.cierre .tintas'),$('#estudio'));

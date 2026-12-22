@@ -14,6 +14,8 @@ Regla de la marca: *todo es regular salvo una cosa.*
 | `web/` | Sitio del estudio, estático y listo para subir (se genera con `py -3.14 identidad/generador/web.py`) |
 | `web/versiones/` | Tres versiones animadas del sitio (A · Imprenta, B · Frecuencia, C · Cartel); se generan con `py -3.14 identidad/generador/web_versiones.py` |
 | `web/diseno/` | A y B rehechas con la guía de diseño, más dos versiones con el orden de «Frecuencias» (`versiones/`); se generan con `py -3.14 identidad/generador/web_diseno.py` |
+| `web/diseno/c-excepcion.html` | Primera versión de «Salvo una cosa» y base de la portada actual: cada pieza es un campo regular con una excepción que se puede tocar. Un solo archivo editado a mano, sin generador |
+| `web/diseno/ronda-2/` | Once versiones para elegir (`index.html` es la galería). `a6` es la portada actual y `publicar.py` la pone en la raíz. `a1`–`a6` parten de `c-excepcion.html` y se generan con `py -3.14 identidad/generador/ronda2.py`; `b1`–`b5` son diseños nuevos editados a mano. Salvo `a6`, están sin publicar |
 | `identidad/kit/` | Kit completo: marca, color, gráficos, plantillas, objetos, digital, fuentes y `Manual.pdf` |
 | `identidad/kit/Ver-kit.html` | Galería para ver todo el kit en el navegador |
 | `identidad/generador/` | Scripts que generan el kit (`kit3.py`) y la galería (`showcase.py`) |

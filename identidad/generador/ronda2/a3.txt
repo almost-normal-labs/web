@@ -1,0 +1,31 @@
+===CSS===
+#investigacion{padding-top:clamp(96px,11vw,170px)}
+.enj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(24px,4vw,72px)}
+.enj .fijo{position:sticky;top:72px;height:calc(100svh - 72px);margin-left:calc(var(--m)*-1)}.enj canvas{position:absolute;inset:0;width:100%;height:100%}
+.enj .cap{position:absolute;left:var(--m);bottom:32px;font-weight:700;color:var(--dim);transition:opacity .4s;font-size:17px}
+.paso{min-height:92svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.paso h3{font-size:clamp(40px,4.900vw,80px);margin-bottom:.4em}.paso p{font-size:clamp(19px,1.500vw,23px);line-height:1.42;max-width:25em}.paso p+p{margin-top:.8em}.paso .e{margin-top:12px}.paso .boton-l{margin-top:22px}
+@media(max-width:800px){.enj{display:block}.enj .fijo{top:0;height:46svh;margin-inline:calc(var(--m)*-1);background:var(--bg);z-index:2}.enj .cap{display:none}.paso{min-height:64svh;justify-content:flex-start;padding-top:32px}.paso:last-child{min-height:40svh}}
+===PLIEGO===
+===HTML===
+<section id="investigacion"><div class="enj"><div class="fijo" aria-hidden="true"><canvas></canvas><span class="cap"></span></div><div>
+ <article class="paso"><h3>¿Quién canta?</h3><p>mori. escucha una grabación y dice qué ave es, entre 11&nbsp;377 especies.</p><p>La probamos en cinco lugares que no conocía, uno por continente. En todos superó a los dos modelos abiertos sobre los que está construida.</p><a class="e" href="https://github.com/almost-normal-labs/mori">Cómo funciona<svg aria-hidden="true"><use href="#sale"/></svg></a></article>
+ <article class="paso"><h3>¿Qué respiramos?</h3><p>Una partícula fina es 28 veces más delgada que un cabello. Los sensores baratos la confunden con otras.</p><p>Estudiamos cómo distinguirla con la física de la luz.</p></article>
+ <article class="paso"><h3>¿Y si falla una vez?</h3><p>Una regla sobre los números primos parecía cumplirse siempre. Demostramos que se cumple del 5 en adelante.</p><p>En el 3, no. Un programa revisó cada paso.</p><a class="e" href="https://github.com/erickxsan/bala-supercongruences">Ver la demostración<svg aria-hidden="true"><use href="#sale"/></svg></a></article>
+ <article class="paso" id="estudio"><h3>¿Quién pregunta?</h3><p>Erick Sandoval Flores, que diseña, programa e investiga desde México. Todo lo que se puede abrir, está abierto.</p><a class="boton-l" href="https://github.com/almost-normal-labs">Ver el trabajo en GitHub<svg aria-hidden="true"><use href="#sale"/></svg></a></article>
+</div></div></section>
+===JS===
+{const caja=$('.fijo'),c=$('canvas',caja),cap=$('.cap',caja),pasos=$$('.paso'),N=1150,CAP=['Un ave, hecha de puntos','El punto amarillo, junto a un cabello','El único que no cumple','Las dos ondas del estudio'];let cual=0,t=0,m=null;
+const P=Array.from({length:N},(_,i)=>({x:Math.random(),y:Math.random(),f:Math.random()*6,v:.05+Math.random()*.06,c:0}));let F=[];
+const muestra=(dib)=>{const k=document.createElement('canvas');k.width=k.height=300;const x=k.getContext('2d',{willReadFrequently:true});dib(x);const d=x.getImageData(0,0,300,300).data,a=[];for(let y=0;y<300;y+=2)for(let i=0;i<300;i+=2){const j=(y*300+i)*4;if(d[j+3]>120)a.push([i/300,y/300,d[j]>200&&d[j+2]<120?2:d[j]>200?1:0])}
+ const r=[];for(let i=0;i<N;i++){const q=a[Math.floor((i+Math.random())/N*a.length)];r.push([q[0]+(Math.random()-.5)*.012,q[1]+(Math.random()-.5)*.012,q[2]])}return r};
+const pj=x=>{x.translate(24,46);x.scale(1.24,1.24);const s=(d,c)=>{x.fillStyle=c;x.fill(new Path2D(d))};s('M30 78C34 44 66 26 100 36C112 12 148 10 164 32L176 50C170 98 128 130 82 126C60 124 46 114 38 102L0 120L16 94L-2 88Z','#00f');s('M58 66C84 52 122 62 134 88C108 112 70 104 58 66Z','#f0f');s('M166 36L200 46L172 60Z','#ff0');x.globalCompositeOperation='destination-out';x.beginPath();x.arc(146,38,7,0,7);x.fill()};
+const pe=x=>{x.lineWidth=92;x.strokeStyle='#00f';x.beginPath();x.moveTo(-10,250);x.bezierCurveTo(90,235,190,170,310,20);x.stroke();x.strokeStyle='#f0f';x.lineWidth=16;x.beginPath();x.moveTo(-10,284);x.bezierCurveTo(100,268,206,196,322,56);x.stroke()};
+const tr=x=>{x.font='860 330px "Albert Sans",sans-serif';x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#ff0';x.fillText('3',150,268)};
+const on=x=>{x.translate(18,56);x.scale(2.2,2.2);const p=new Path2D('M2 28Q30 4 56 20T110 15V37Q83 59 56 42T2 50Z');x.fillStyle='#00f';x.fill(p);x.translate(7,30);x.fillStyle='#f0f';x.fill(p)};
+document.fonts.ready.then(()=>{F=[pj,pe,tr,on].map(muestra);F[1][N-1]=[.24,.3,2];for(let i=0;i<N;i++){const j=Math.floor(Math.random()*(N-1)),k=i%(N-1);for(const f of F){const z=f[k];f[k]=f[j];f[j]=z}}});
+const o=lienzo(c);caja.addEventListener('pointermove',e=>{const b=caja.getBoundingClientRect();m=[e.clientX-b.left,e.clientY-b.top]});caja.addEventListener('pointerleave',()=>m=null);
+const busca=()=>{let b=0;pasos.forEach((p,i)=>{if(p.getBoundingClientRect().top<innerHeight*.62)b=i});if(b!==cual){cual=b}cap.textContent=CAP[cual]};addEventListener('scroll',busca,{passive:true});busca();
+anima(caja,dt=>{const{x,W,H}=o;if(!F.length||!W)return;if(!quieto)t+=dt;const s=Math.min(W*.9,H*.84),ox=(W-s)/2,oy=(H-s)/2,d=oscuro(),COLS=d?['#5468FF','#FF5C93','#F5E65B']:['#2F4BFF','#FF5AA8','#F5B800'];x.clearRect(0,0,W,H);const r=s/300*2.15,f=F[cual];
+ for(let i=0;i<N;i++){const p=P[i],q=f[i],k=RM?1:Math.min(1,p.v*dt*60);p.x+=(q[0]-p.x)*k;p.y+=(q[1]-p.y)*k;let X=ox+p.x*s+(RM?0:Math.sin(t*1.1+p.f)*1.6),Y=oy+p.y*s+(RM?0:Math.cos(t*.9+p.f)*1.6);if(m){const dx=X-m[0],dy=Y-m[1],D=dx*dx+dy*dy;if(D<9000){const e=(1-D/9000)*26/Math.sqrt(D+1);X+=dx*e;Y+=dy*e}}x.fillStyle=COLS[q[2]];x.beginPath();x.arc(X,Y,cual===1&&i===N-1?r*1.15:r,0,7);x.fill()}
+ if(cual===1){const p=P[N-1];if(Math.abs(p.x-.24)<.02){x.strokeStyle=d?'#F3F0FF':'#17123F';x.lineWidth=2;x.beginPath();x.arc(ox+p.x*s,oy+p.y*s,r+11,0,7);x.stroke()}}})}

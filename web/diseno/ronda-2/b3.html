@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><title>Radio Casi Normal</title>
+<meta name="claude:search" content="Sitio de Almost Normal Labs como un radio: giras la perilla y cada estación es un proyecto, con un dibujo hecho en los puntos de la bocina y su propia melodía. Objeto color hueso sobre naranja. Página de estudio, portafolio, instrumento.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../../favicon.svg">
+<style>
+@font-face{font-family:Chivo;font-weight:300 900;src:url(fuentes/chivo.woff2) format('woff2')}
+@font-face{font-family:'Chivo Mono';font-weight:300 700;src:url(fuentes/chivomono.woff2) format('woff2')}
+*{box-sizing:border-box;min-width:0}body{margin:0;min-height:100dvh;background:#FF5B1F;color:#1B1512;font:17px/1.45 Chivo,Arial,sans-serif;display:grid;place-items:center;padding:clamp(12px,2.200vw,36px);color-scheme:light;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+p,h1{margin:0}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}:focus-visible{outline:3px solid #1B1512;outline-offset:4px}
+.radio{position:relative;width:min(1240px,100%,calc((100dvh - 76px)*1.4));background:linear-gradient(#F6F0E2,#EAE2CF);border-radius:clamp(26px,3.200vw,48px);padding:clamp(16px,2.300vw,36px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(16px,2.300vw,34px);box-shadow:inset 0 2px 0 #fff,inset 0 -6px 0 #CFC4AB,0 14px 0 -2px #B9AE95,0 46px 60px -20px #7a1f00aa}
+.radio::before{content:"";position:absolute;right:12%;top:-118px;width:7px;height:120px;background:linear-gradient(90deg,#9b958a,#fff,#8d877c);transform-origin:50% 100%;transform:rotate(24deg);border-radius:4px;z-index:-1}
+.boc{background:#E1D8C3;border-radius:clamp(14px,1.700vw,26px);box-shadow:inset 0 3px 8px #8a7f6644,inset 0 0 0 1px #cfc5ad;aspect-ratio:1;touch-action:none}.boc canvas{width:100%;height:100%;display:block}
+.vid{background:#17120F;color:#FFE9C7;border-radius:clamp(14px,1.700vw,26px);padding:clamp(18px,2.300vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:inset 0 4px 14px #000,0 1px 0 #fff;position:relative;overflow:hidden}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff14 0 22%,transparent 22.200%);pointer-events:none}
+.vid .l{display:flex;justify-content:space-between;gap:12px;font:500 clamp(14px,1.150vw,17px)/1.3 'Chivo Mono',monospace;color:#FF9A5A}.vid h1{font-size:clamp(50px,7vw,112px);line-height:.9;letter-spacing:-.05em;font-weight:800;margin-bottom:.2em}.vid .t{font-size:clamp(17px,1.500vw,22px);line-height:1.38;max-width:27em;min-height:4.200em}
+.vid a{color:#17120F;background:#FFE9C7;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:99px;display:inline-block}.vid a:hover{background:#fff}.vid .pp{min-height:45px;display:flex;align-items:center;gap:16px}.vid .pp span{color:#FF9A5A}
+#cont{transition:opacity .12s}#cont.ru{opacity:.16;filter:blur(3px)}
+.esc{grid-column:1/-1;position:relative;height:clamp(74px,7vw,96px);background:#FFFBF0;border-radius:14px;box-shadow:inset 0 2px 7px #8a7f6655,inset 0 0 0 1px #d6ccb5;cursor:ew-resize;touch-action:none;overflow:hidden}
+.esc svg{position:absolute;inset:0;width:100%;height:100%}.esc button{position:absolute;bottom:9px;transform:translateX(-50%);font-weight:700;font-size:clamp(13px,1.250vw,18px);padding:4px 6px;letter-spacing:-.02em}.esc button[aria-pressed=true]{color:#E23D00}
+.ag{position:absolute;top:0;height:calc(100% - 38px);width:4px;margin-left:-2px;background:#E23D00;box-shadow:0 0 0 1px #fff8}
+.man{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px}.man .iz{display:flex;gap:12px;flex-wrap:wrap}
+.tec{min-height:56px;padding:0 22px;border-radius:14px;background:#FFFBF0;font-weight:700;box-shadow:inset 0 1px 0 #fff,0 5px 0 #BFB49A,0 8px 12px #7a6a4a44;transition:transform .08s,box-shadow .08s;display:flex;align-items:center;gap:10px}.tec:active{transform:translateY(4px);box-shadow:0 1px 0 #BFB49A}.tec i{width:11px;height:11px;border-radius:50%;background:#C9BFA8}.tec[aria-pressed=true] i{background:#E23D00;box-shadow:0 0 8px #ff6a2b}
+.per{width:clamp(104px,10.500vw,146px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#2b2420 0 4deg,#120e0c 4deg 8deg);display:grid;place-items:center;box-shadow:0 9px 14px #0006;cursor:grab;touch-action:none;flex:none}.per:active{cursor:grabbing}.per b{width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#4a403a,#1b1512 70%);position:relative;transform:rotate(var(--r,0deg))}.per b::after{content:"";position:absolute;left:50%;top:7%;width:6px;height:24%;margin-left:-3px;border-radius:4px;background:#FF5B1F}
+.man p{font-size:16px;max-width:20em;margin-left:auto;text-align:right}
+@media(max-width:800px){body{place-items:start center;padding-top:60px}.radio{width:100%;grid-template-columns:minmax(0,1fr);gap:14px}.radio::before{height:60px;top:-54px}.boc{aspect-ratio:1.500}.vid h1{font-size:clamp(52px,17vw,100px)}.vid .t{min-height:6.900em}.man p{display:none}.esc button{font-size:0;padding:0;width:12.500%;height:60px;bottom:0}.esc{height:60px}.ag{height:100%}.tec{padding:0 16px}.per{width:112px}}
+</style></head><body>
+<main class="radio" aria-label="Radio Casi Normal">
+ <div class="boc"><canvas aria-hidden="true"></canvas></div>
+ <div class="vid"><p class="l"><span id="fr"></span><span id="qu"></span></p><div id="cont" aria-live="polite"><h1></h1><p class="t"></p><div class="pp"></div></div></div>
+ <div class="esc"><svg preserveAspectRatio="none" viewBox="0 0 800 80" aria-hidden="true"></svg><div class="ag"></div></div>
+ <div class="man"><div class="iz"><button class="tec" id="son" type="button" aria-pressed="false"><i></i>Sonido</button><button class="tec" id="sig" type="button">Siguiente</button></div><p>Almost Normal Labs, estudio independiente en México. Gira la perilla.</p><button class="per" type="button" role="slider" aria-label="Sintonizar" aria-valuemin="0" aria-valuemax="7"><b></b></button></div>
+</main>
+<script src="lib/comun.js"></script><script src="lib/datos.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* dibujos en la bocina: # punto grande, o la excepción en color */
+const D={hibi:`...............
+.##.##.##.##.##
+.##.##.##.##.##
+...............
+.##.##.##.##.##
+.##.##.##.##.##
+...............
+.##.##.oo.##.##
+.##.##.oo.##.##
+...............
+.##.##.##.##.##
+.##.##.##.##.##
+...............
+.##.##.##.##.##
+.##.##.##.##.##`,zeni:`..#.........#..
+..##.......##..
+..###.....###..
+..###########..
+.#############.
+.####.....####.
+###.........###
+###...ooo...###
+###...ooo...###
+###...ooo...###
+###.........###
+.###.......###.
+.#####...#####.
+..###########..
+....#######....`,mori:`...............
+.........###...
+........#####..
+........##.##oo
+#......######o.
+##....#######..
+###..########..
+.############..
+..###########..
+...#########...
+....#######....
+......###......
+......#.#......
+......#.#......
+.....##.##.....`,tomo:`#.#.........#.#
+.##..#####..##.
+#############..
+.#############.
+####.#####.####
+.###.#####.###.
+#####.....#####
+..##o##o##o##..
+...#########...
+....#######....
+...o#######o...
+....#######....
+....##...##....
+...............
+...............`,aire:`...............
+....######.....
+..........##...
+...........#...
+.########..#...
+.........##....
+...............
+#############..
+.............#.
+...........o.#.
+.#######....#..
+........####...
+.......#.......
+.....##........
+...............`,primos:`...............
+....ooooooo....
+...ooooooooo...
+...oo.....ooo..
+...........oo..
+..........ooo..
+......ooooo....
+......oooooo...
+..........ooo..
+...........oo..
+..oo.......oo..
+..ooo.....ooo..
+...ooooooooo...
+....ooooooo....
+...............`,impostor:`...............
+....#######....
+..###########..
+.#############.
+.#############.
+ooooooooooooooo
+oo...ooooo...oo
+ooo.#.ooo.#.ooo
+.ooooo.#.ooooo.
+.#############.
+.#############.
+..####...####..
+...###.#####...
+....#######....
+...............`,estudio:`...............
+...............
+..####.......##
+.########..####
+################
+###..##########
+#......#######.
+.........###...
+...oooo.......o
+..ooooooo..oooo
+.ooooooooooooo.
+.oo...oooooooo.
+.o......ooooo..
+..........o....
+...............`};
+const NO={hibi:[523,659,784,659,1047],zeni:[392,523,494,392],mori:null,tomo:[659,659,880,784,988],aire:[330,370,415,370,330],primos:[262,262,262,311,262],impostor:[440,415,392,370,349],estudio:[523,587,659,784,659,1047]},N=COSAS.length,FR=i=>88.300+i*2.700,COL='#E23D00';
+let v=0,meta=0,est=-1,son=false,ru=null,t=0,arr=false,m=null;const cont=$('#cont'),esc=$('.esc'),per=$('.per'),sv=$('.esc svg');
+let s='';for(let i=0;i<=80;i++){const X=50+i*8.750;s+=`<path d="M${X} 0V${i%10===0?30:i%5===0?21:13}" stroke="#1B1512" stroke-width="${i%10===0?2:1.100}" vector-effect="non-scaling-stroke"/>`}sv.innerHTML=s;
+const pos=i=>(50+i*100)/800*100;COSAS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c.n;b.ariaLabel=c.n;b.style.left=pos(i)+'%';b.onclick=()=>{meta=i};esc.append(b)});const bs=[...esc.querySelectorAll('button')];
+const ruido=()=>{if(!son)return;const c=Audio2.ctx();if(!ru){const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=c.createBufferSource(),f=c.createBiquadFilter();n.buffer=b;n.loop=true;f.type='bandpass';f.frequency.value=1800;f.Q.value=.5;ru=c.createGain();ru.gain.value=0;n.connect(f).connect(ru).connect(c.destination);n.start()}};
+const toca=k=>{if(!son)return;if(k==='mori'){[0,.38,.76].forEach((q,i)=>Audio2.canto(i===2,q,1.200));return}NO[k].forEach((h,i)=>Audio2.nota(h,i*.15,.34,.1))};
+const pon=i=>{est=i;const c=COSAS[i];$('#cont h1').textContent=c.n;$('#cont .t').textContent=c.t;$('#qu').textContent=c.que;$('.pp').innerHTML=c.l?`<a href="${c.l[1]}">${c.l[0]}</a>`:`<span>${c.k==='zeni'?'Muy pronto al aire':'Investigación en curso'}</span>`;bs.forEach((b,j)=>b.ariaPressed=j===i);per.setAttribute('aria-valuenow',i);per.setAttribute('aria-valuetext',c.n);toca(c.k)};
+/* bocina */
+const cv=$('.boc canvas'),x=cv.getContext('2d');let W,H;const med=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);if(RM)dib()};new ResizeObserver(med).observe(cv);
+const M=COSAS.map(c=>D[c.k].split('\n').map(l=>l.slice(0,15)));const act=Array.from({length:23*23},()=>[0,0]);
+const dib=()=>{if(!W)return;x.clearRect(0,0,W,H);const p=Math.min(W,H)/18.500,nx=Math.floor((W-p*1.200)/p)|1,ny=Math.floor((H-p*1.200)/p)|1,ox=(W-(nx-1)*p)/2,oy=(H-(ny-1)*p)/2,i=clamp(Math.round(v),0,N-1),lim=Math.abs(v-i),R=clamp(lim*5,0,1);
+ for(let b=0;b<ny;b++)for(let a=0;a<nx;a++){const g=M[i][b-((ny-15)>>1)]?.[a-((nx-15)>>1)]||'.',on=g==='#'||g==='o';let q=on?1:.0;const z=Math.sin(a*12.989+b*78.230+Math.floor(t*18))*43758.545;q=q*(1-R)+(z-Math.floor(z))*R*.9;const w=RM?0:Math.sin(t*3-a*.45-b*.25)*.07;let r=p*(.17+q*(.27+w));const X=ox+a*p,Y=oy+b*p;if(m){const d=Math.hypot(X-m[0],Y-m[1]);if(d<70)r+=p*.13*(1-d/70)}x.fillStyle=g==='o'&&R<.5?COL:'#1B1512';x.beginPath();x.arc(X,Y,Math.min(r,p*.5),0,7);x.fill()}};
+cv.onpointermove=e=>{const b=cv.getBoundingClientRect();m=[e.clientX-b.left,e.clientY-b.top]};cv.onpointerleave=()=>m=null;
+/* mandos */
+const desde=e=>{const b=esc.getBoundingClientRect();v=meta=clamp((e.clientX-b.left)/b.width*8-.5,0,N-1)};let dr=0;
+esc.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON')return;dr=1;arr=true;esc.setPointerCapture(e.pointerId);desde(e)});esc.addEventListener('pointermove',e=>dr&&desde(e));const suelta=()=>{if(arr){dr=0;arr=false;meta=Math.round(clamp(meta,0,N-1))}};esc.addEventListener('pointerup',suelta);esc.addEventListener('pointercancel',suelta);
+let ang=null;const an=e=>{const b=per.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)};
+per.addEventListener('pointerdown',e=>{per.setPointerCapture(e.pointerId);ang=an(e);arr=true});per.addEventListener('pointermove',e=>{if(ang===null)return;let d=an(e)-ang;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;ang+=d;v=meta=clamp(meta+d*1.300,0,N-1)});const fin=()=>{ang=null;suelta()};per.addEventListener('pointerup',fin);per.addEventListener('pointercancel',fin);
+per.addEventListener('wheel',e=>{e.preventDefault();meta=clamp(Math.round(meta)+Math.sign(e.deltaY),0,N-1)},{passive:false});
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();meta=clamp(Math.round(meta)+d,0,N-1)}});
+$('#sig').onclick=()=>{meta=(Math.round(meta)+1)%N};$('#son').onclick=e=>{son=!son;e.currentTarget.ariaPressed=son;if(son){ruido();toca(COSAS[est].k)}else if(ru)ru.gain.value=0};
+let a=0;const bu=n=>{const dt=Math.min(.05,(n-a)/1000);a=n;t+=dt;if(!arr)v=RM?meta:v+(meta-v)*(1-Math.exp(-dt*7));if(Math.abs(meta-v)<.003&&!arr)v=meta;const i=clamp(Math.round(v),0,N-1),l=Math.abs(v-i);if(i!==est&&l<.3)pon(i);cont.classList.toggle('ru',l>.14);if(ru&&son)ru.gain.value=clamp((l-.06)*.16,0,.05);$('#fr').textContent=FR(v).toFixed(1)+' MHz';$('.ag').style.left=pos(v)+'%';per.style.setProperty('--r',(-140+v*40)+'deg');if(!document.hidden)dib();requestAnimationFrame(bu)};pon(0);requestAnimationFrame(bu);
+}
+</script></body></html>

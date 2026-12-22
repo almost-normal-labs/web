@@ -1,0 +1,46 @@
+===CSS===
+#investigacion{padding:clamp(88px,10vw,160px) 0 0}
+.esc{position:relative;height:clamp(380px,60svh,720px);overflow:hidden;background:#9ED8F0}.esc>svg{position:absolute;inset:0;width:100%;height:100%}
+.esc .zona{cursor:pointer}.esc .pinos text{font:760 9px 'Albert Sans',sans-serif;fill:#F6F1E8;text-anchor:middle}
+.esc .pinos g{transition:transform .3s}.esc .vivo{animation:mece 3.2s ease-in-out infinite alternate;transform-origin:300px 470px}@keyframes mece{to{transform:rotate(1.6deg)}}
+.tierra{background:#124A40;color:#F6F1E8;padding:clamp(30px,3.6vw,56px) var(--m) clamp(72px,9vw,140px);margin-top:-1px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(30px,4vw,60px)}.tabs button{min-height:50px;padding:0 22px;border-radius:99px;font-weight:720;box-shadow:inset 0 0 0 2px #F6F1E855;transition:background .2s,color .2s}.tabs button:hover{box-shadow:inset 0 0 0 2px #F6F1E8}.tabs button[aria-pressed=true]{background:#FFD23F;color:#17123F;box-shadow:none}.tierra :focus-visible{outline-color:#FFD23F}
+.dico{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px clamp(36px,6vw,110px);align-items:start;min-height:13em}
+.dico h2{font-size:clamp(38px,4.600vw,78px)}.dico p{font-size:clamp(19px,1.600vw,24px);line-height:1.4;max-width:27em}.dico p+p{margin-top:.8em}.dico .ls{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
+.raiz{display:flex;align-items:center;justify-content:space-between;gap:28px 60px;flex-wrap:wrap;margin-top:clamp(56px,7vw,110px);padding-top:clamp(30px,3.6vw,52px);border-top:2px solid #F6F1E833}.raiz p{font-size:clamp(22px,2.300vw,36px);font-weight:740;letter-spacing:-.03em;line-height:1.15;max-width:22em}.raiz .boton-l{background:#F6F1E8;color:#124A40}
+footer{background:#124A40;color:#F6F1E8;padding-top:0!important;--p:#5468FF;--s:#FF5AA8;--mix:#FF9EFF;--a:#FFD23F;--dim:#B9D0C8}
+@media(max-width:800px){.dico{grid-template-columns:minmax(0,1fr)}}
+===PLIEGO===
+===HTML===
+<section id="investigacion" aria-label="Investigación abierta">
+ <div class="esc"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="1600" height="900" fill="#9ED8F0"/><circle cx="1010" cy="170" r="92" fill="#FFD23F"/>
+  <g class="nubes" fill="#fff"><use href="#onda" transform="translate(560 40) scale(2.6 1.7)"/><use href="#onda" transform="translate(1210 90) scale(2.9 1.8)"/><use href="#onda" transform="translate(60 60) scale(2.2 1.5)"/></g>
+  <path d="M330 640 640 330 760 440 900 260 1230 640Z" fill="#5C74FF"/><path d="M640 330 700 640H330ZM900 260 940 640H700L760 440Z" fill="#2F4BFF"/>
+  <g class="zona" data-z="1"><g class="ciudad"></g><path d="M1040 570Q1180 470 1330 500T1600 480V600Q1460 570 1330 604T1040 570Z" fill="#FF5AA8" opacity=".5"/><g class="humo" fill="#17123F"></g></g>
+  <path d="M0 690Q240 560 520 610T1060 640T1600 620V900H0Z" fill="#2F1AA8"/>
+  <g class="zona pinos" data-z="2"></g>
+  <path d="M0 800Q400 720 820 790T1600 760V900H0Z" fill="#124A40"/>
+  <g class="zona" data-z="0"><path d="M-20 560Q180 500 330 476T600 430L604 440Q470 470 340 492T-20 610Z" fill="#17123F"/><path d="M440 462Q470 520 530 530" fill="none" stroke="#17123F" stroke-width="7" stroke-linecap="round"/>
+   <g fill="#1D6A5A"><path d="M600 432Q640 380 690 392Q664 440 600 440Z"/><path d="M530 530Q580 510 612 540Q572 566 530 534Z"/><path d="M560 436Q560 380 600 352Q616 404 566 440Z"/><path d="M90 536Q70 470 104 436Q138 482 98 536Z"/><path d="M170 556Q210 580 200 626Q158 606 164 558Z"/></g>
+   <g class="vivo"><svg class="pajaro" x="150" y="238" width="324" height="234" style="--c1:#FF5AA8;--c2:#2F1AA8"></svg></g></g>
+ </svg></div>
+ <div class="tierra">
+  <div class="tabs" role="group" aria-label="Recorrer el paisaje"></div>
+  <div class="dico" aria-live="polite"></div>
+  <div class="raiz" id="estudio"><p>Todo esto lo diseña, programa e investiga Erick Sandoval Flores, desde México.</p><a class="boton-l" href="https://github.com/almost-normal-labs">Ver el trabajo en GitHub<svg aria-hidden="true"><use href="#sale"/></svg></a></div>
+ </div>
+</section>
+===JS===
+{const sv=$('.esc>svg'),Z=[[-10,170,700,394],[1010,330,590,332],[470,440,640,360],[0,0,1600,900]],
+T=[['¿Quién canta?','Oír',['mori. escucha una grabación y dice qué ave es, entre 11 377 especies.','La probamos en cinco lugares que no conocía, uno por continente. En todos superó a los dos modelos abiertos sobre los que está construida.'],[['Cómo funciona','https://github.com/almost-normal-labs/mori'],['Descargar el modelo','https://huggingface.co/almost-normal-labs/mori-v1-pocket-global']]],
+['¿Qué respiramos?','',['Una partícula fina es 28 veces más delgada que un cabello. Los sensores baratos la confunden con otras más grandes.','Estudiamos cómo distinguirla con la física de la luz.'],[]],
+['¿Cuál no obedece?','',['Cada pino es un número primo. Una regla propuesta por Peter Bala parecía cumplirse en todos.','Demostramos que se cumple del 5 en adelante. El 3 es la excepción, y un programa revisó cada paso.'],[['Ver la demostración','https://github.com/erickxsan/bala-supercongruences']]],
+['Ciencia al aire libre','',['También investigamos, y lo hacemos a la vista de todos. En este paisaje hay tres preguntas.','Toca el ave, la ciudad o los pinos.'],[]]];
+const ci=$('.ciudad');[[1120,430,60],[1186,370,54],[1246,450,70],[1322,330,62],[1390,410,56],[1452,360,70],[1528,440,72]].forEach(([x,y,w],i)=>{nodo('rect',{x,y,width:w,height:640-y,fill:i%2?'#2F1AA8':'#17123F'},ci);for(let a=0;a<Math.floor((620-y)/30);a++)for(let b=0;b<Math.floor(w/20);b++)if((a*7+b*3+i)%4)nodo('rect',{x:x+9+b*18,y:y+14+a*30,width:9,height:14,fill:i%2?'#8E7BFF':'#5A52A0'},ci)});nodo('path',{d:'M1353 330v-60',stroke:'#17123F','stroke-width':5},ci);
+const hu=$('.humo'),H=Array.from({length:70},(_,i)=>[nodo('circle',{r:i===9?5:2.4,fill:i===9?'#FFD23F':'#17123F'},hu),1080+Math.random()*530,470+Math.random()*130,Math.random()*6]);
+const pi=$('.pinos');PRIMOS.forEach((p,i)=>{const f=i%2,x=505+i*24.2,y=652+f*42+Math.sin(i*.5)*8,g=nodo('g',{transform:`translate(${x} ${y})${p===3?' rotate(-24)':''}`},pi),c=p===3?'#FFD23F':f?'#1D6A5A':'#2A8A74';nodo('path',{d:'M-3 0h6v12h-6z',fill:'#17123F'},g);nodo('path',{d:'M0-74 17-40H9L23-14H-23L-9-40H-17Z',fill:c,transform:'translate(0 14)'},g);const t=nodo('text',{y:-6},g);t.textContent=p;if(p===3)t.style.fill='#17123F'});
+if(innerWidth<700){Z[1]=[1090,330,330,320];Z[2]=[468,520,250,190]}let v=[...Z[3]],k=3,t=0;const L=$('.dico'),tabs=$('.tabs');[3,0,1,2].forEach(i=>{const b=document.createElement('button');b.type='button';b.textContent=i===3?'Ver todo':T[i][0];b.dataset.i=i;b.onclick=()=>pon(i);tabs.append(b)});
+const pon=i=>{k=i;$$('button',tabs).forEach(b=>b.ariaPressed=+b.dataset.i===i);L.replaceChildren();const e=(n,x,q)=>{const a=document.createElement(n);a.textContent=x;q.append(a);return a};e('h2',T[i][0],L);const d=e('div','',L);T[i][2].forEach(x=>e('p',x,d));const l=e('div','',d);l.className='ls';if(i===0){const b=e('button','Oír al ave',l);b.type='button';b.className='e';b.onclick=()=>canta1($('.esc .pajaro'))}T[i][3].forEach(([x,u])=>{const a=e('a',x,l);a.className='e';a.href=u;a.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#sale"/></svg>')})};
+$$('.zona').forEach(z=>z.onclick=()=>{const i=+z.dataset.z;if(i===0&&k===0)canta1($('.esc .pajaro'));else pon(i)});
+pon(innerWidth<700?0:3);v=[...Z[k]];anima($('.esc'),dt=>{for(let j=0;j<4;j++)v[j]=RM?Z[k][j]:lerp(v[j],Z[k][j],1-Math.exp(-dt*4.2));sv.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));if(quieto||RM)return;t+=dt;$('.nubes').setAttribute('transform',`translate(${(Math.sin(t*.12)*40).toFixed(2)} 0)`);for(const[c,x,y,f]of H){c.setAttribute('cx',(x+Math.sin(t*.5+f)*14).toFixed(1));c.setAttribute('cy',(y+Math.cos(t*.4+f)*9).toFixed(1))}})}

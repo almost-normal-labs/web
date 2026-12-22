@@ -1,0 +1,38 @@
+===CSS===
+#investigacion{padding-inline:0}#investigacion>h2{padding-inline:var(--m);margin-bottom:clamp(28px,3.4vw,52px)}
+.enj{--f:#FF8FBF;--ink:#17123F;--bg:#FFF6E8;color:#17123F;background:var(--f);transition:background-color .7s;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);padding-inline:var(--m)}
+.enj :focus-visible{outline-color:#17123F}
+.enj .fijo{grid-area:1/1/2/3;position:sticky;top:72px;height:calc(100svh - 72px);margin-inline:calc(var(--m)*-1);cursor:grab;touch-action:pan-y;overflow:hidden;user-select:none;-webkit-user-select:none}.enj .fijo:active{cursor:grabbing}
+.enj canvas{position:absolute;inset:0;width:100%;height:100%}
+.enj .cap{position:absolute;left:var(--m);bottom:18px;font-weight:700;font-size:17px}
+.et{position:absolute;left:0;top:0;font-weight:740;font-size:16px;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;background:var(--f);padding:3px 7px;margin:-3px -7px;border-radius:6px}.et.ya{opacity:1}
+.pasos{grid-area:1/2;position:relative;pointer-events:none}.paso>*{pointer-events:auto}
+.paso{min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:24px}
+.paso h3{font-size:clamp(40px,4.900vw,80px);margin-bottom:.4em}.paso p{font-size:clamp(19px,1.500vw,23px);line-height:1.42;max-width:25em}.paso p+p{margin-top:.8em}.paso .boton-l{margin-top:22px}
+.paso .ligas{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:12px}
+.enj.sin3d{display:block}.sin3d .fijo{display:none}.sin3d .paso{min-height:0;padding-block:56px}
+@media(max-width:800px){.enj:not(.sin3d){display:block}.enj .fijo{top:0;height:50svh;background:var(--f);transition:background-color .7s;z-index:2}.enj .cap{display:none}.et{font-size:14px}.paso{min-height:72svh;justify-content:flex-start;padding-block:20px 40px}.paso:last-child{min-height:46svh}}
+===PLIEGO===
+===HTML===
+<section id="investigacion"><h2>Investigación</h2><div class="enj"><div class="fijo" aria-hidden="true"><canvas></canvas><span class="et">Partícula fina<br>2.5 micras</span><span class="et">Cabello<br>70 micras</span><span class="cap"></span></div><div class="pasos">
+ <article class="paso"><h3>¿Quién canta?</h3><p>mori. escucha una grabación y dice qué ave es, entre 11&nbsp;377 especies.</p><p>La probamos en cinco lugares que no conocía, uno por continente. En todos superó a los dos modelos abiertos sobre los que está construida.</p><div class="ligas"><button class="e" id="mori3d" type="button">Hazla cantar</button><a class="e" href="https://github.com/almost-normal-labs/mori">Cómo funciona<svg aria-hidden="true"><use href="#sale"/></svg></a></div></article>
+ <article class="paso"><h3>¿Qué respiramos?</h3><p>Una partícula fina es 28 veces más delgada que un cabello. Los sensores baratos la confunden con otras.</p><p>Estudiamos cómo distinguirla con la física de la luz.</p></article>
+ <article class="paso"><h3>¿Y si falla una vez?</h3><p>Una regla sobre los números primos parecía cumplirse siempre. Demostramos que se cumple del 5 en adelante.</p><p>En el 3, no. Un programa revisó cada paso.</p><div class="ligas"><a class="e" href="https://github.com/erickxsan/bala-supercongruences">Ver la demostración<svg aria-hidden="true"><use href="#sale"/></svg></a></div></article>
+ <article class="paso" id="estudio"><h3>¿Quién pregunta?</h3><p>Erick Sandoval Flores, que diseña, programa e investiga desde México. Todo lo que se puede abrir, está abierto.</p><a class="boton-l" href="https://github.com/almost-normal-labs">Ver el trabajo en GitHub<svg aria-hidden="true"><use href="#sale"/></svg></a></article>
+</div></div></section>
+===JS===
+/* preguntas en 3D: los modelos viven en lib/enjambre3d.js y se cargan al acercarse */
+{const enj=$('.enj'),caja=$('.fijo',enj),c=$('canvas',caja),cap=$('.cap',caja),ets=$$('.et',caja),pasos=$$('.paso',enj),FON=['#FF8FBF','#A9DCF2','#8FE0BE','#CDC8FF'],CAP=['Arrastra para girar. Tócala y canta.','El cabello y las partículas están a la misma escala.','Cada ficha sostiene su bolita, salvo el 3.','Las dos ondas del estudio. Y una bolita.'];let e3=null,cual=0;
+const chico=()=>innerWidth<=800,busca=()=>{let b=0;const y=innerHeight*(chico()?.78:.55);pasos.forEach((p,i)=>{if(p.getBoundingClientRect().top<y)b=i});cual=b;enj.style.setProperty('--f',FON[b]);cap.textContent=CAP[b];if(e3&&enj.getBoundingClientRect().top<innerHeight*.66)e3.ve(b)};
+addEventListener('scroll',busca,{passive:true});busca();
+const trae=u=>new Promise((s,n)=>{const k=document.createElement('script');k.src=u;k.onload=s;k.onerror=n;document.head.append(k)});
+const monta=async()=>{try{await trae('lib/three.min.js');await trae('lib/enjambre3d.js');await document.fonts.load('860 100px "Albert Sans"','0123456789');const q=Enjambre3D(c,{RM,fondos:FON,chico:innerWidth<=800});
+ const m=()=>q.medir(caja.clientWidth,caja.clientHeight,chico()?1:.58);new ResizeObserver(()=>{m();q.paso(0,true)}).observe(caja);m();e3=q;busca();
+ anima(caja,dt=>{q.paso(dt,quieto);const ya=cual===1&&q.listo()>.95;ets.forEach(s=>s.classList.toggle('ya',ya));if(ya){const[x,y]=q.particula(),[u,v]=q.cabello(),k=chico();ets[0].style.transform=`translate(${x}px,${y}px) translate(-50%,${k?'-150%':'-165%'})`;ets[1].style.transform=`translate(${u+(k?34:70)}px,${v+(k?26:54)}px)`}})}
+ catch(e){enj.classList.add('sin3d');console.warn('Sin 3D:',e)}};
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();monta()}},{rootMargin:'1400px'}).observe(enj);
+const toca=()=>{if(!e3||e3.listo()<.9)return;e3.toca();if(cual===0)trino()};$('#mori3d').onclick=()=>{trino();e3?.toca()};
+let x0=null,x1=0,t1=0,mov=0;caja.addEventListener('pointerdown',e=>{x0=x1=e.clientX;t1=e.timeStamp;mov=0;caja.setPointerCapture(e.pointerId);e3?.agarra()});
+caja.addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x1;mov+=Math.abs(d);e3?.gira(d*.009,(e.timeStamp-t1)/1000);x1=e.clientX;t1=e.timeStamp});
+caja.addEventListener('pointerup',()=>{if(x0===null)return;x0=null;e3?.suelta();if(mov<6)toca()});caja.addEventListener('pointercancel',()=>{x0=null;e3?.suelta()})}
+

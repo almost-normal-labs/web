@@ -1,0 +1,32 @@
+===CSS===
+.mesa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px clamp(36px,6vw,110px);align-items:center}
+.pila{position:relative;height:clamp(400px,37vw,620px);perspective:1600px}
+.inf{position:absolute;left:50%;top:50%;width:clamp(220px,24vw,400px);aspect-ratio:.74;margin:0;padding:0;text-align:left;background:var(--c);color:#17123F;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 0 #0002,0 18px 40px -18px #17123f66;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--g)) scale(var(--e,1));transition:transform .6s cubic-bezier(.3,1.25,.4,1)}
+.inf:nth-child(1){--c:#FF5AA8}.inf:nth-child(2){--c:#9ED8F0}.inf:nth-child(3){--c:#FFD23F}
+.pila .p0{z-index:3;--x:0%;--y:0%;--g:-2deg}.pila .p1{z-index:2;--x:46%;--y:-3%;--g:7deg;--e:.94}.pila .p2{z-index:1;--x:-48%;--y:-2%;--g:-10deg;--e:.94}
+.pila .p1:hover{--x:54%}.pila .p2:hover{--x:-56%}
+.inf .dib{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}.inf .dib svg{width:78%}.inf .tit{padding:0 8% 8%;font-weight:860;font-size:clamp(24px,2.600vw,44px);line-height:.95;letter-spacing:-.045em}
+.inf .tit small{display:block;font-size:clamp(13px,1vw,15px);letter-spacing:0;font-weight:650;margin-top:.9em;line-height:1.3}
+.inf .n3{font-size:clamp(210px,24vw,400px);font-weight:860;line-height:.7;letter-spacing:-.05em;color:#17123F}
+.lee{min-height:21em;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.lee h3{font-size:clamp(34px,3.900vw,62px);margin-bottom:.45em}.lee p{font-size:clamp(18px,1.450vw,22px);line-height:1.42}.lee p+p{margin-top:.8em}.lee .ls{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px;min-height:50px}
+.flechas{display:flex;gap:8px;margin-top:22px}.flechas button{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center;transition:background .2s,color .2s}.flechas button:hover{background:var(--ink);color:var(--bg)}.flechas svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6}
+.tarj{display:grid;place-items:center}.tarj a{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:min(100%,640px);aspect-ratio:1.7;background:#2F4BFF;color:#fff;padding:clamp(22px,3vw,44px);text-decoration:none;box-shadow:0 24px 50px -24px #17123f88;transform:rotate(-2deg);transition:transform .5s cubic-bezier(.3,1.5,.4,1);overflow:hidden}.tarj a:hover{transform:rotate(1deg) scale(1.02)}
+.tarj strong{font-size:clamp(26px,3.200vw,44px);letter-spacing:-.045em;line-height:1;font-weight:860}.tarj .tintas{position:absolute;right:-9%;bottom:-16%;width:66%}.tarj span{position:relative;z-index:1;font-weight:600;line-height:1.4}.tarj .arr{position:absolute;right:clamp(20px,3vw,42px);top:clamp(20px,3vw,42px);width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4}
+@media(max-width:520px){.tarj .tintas{width:46%;right:-6%;bottom:-9%}}
+@media(max-width:900px){.mesa{grid-template-columns:minmax(0,1fr)}.lee{min-height:0}.pila{height:clamp(370px,104vw,620px)}.inf{width:clamp(220px,62vw,400px)}.inf .tit{font-size:clamp(26px,7vw,46px)}.inf .n3{font-size:clamp(230px,64vw,420px)}.pila .p1{--x:22%}.pila .p2{--x:-22%}}
+===PLIEGO===
+===HTML===
+<section id="investigacion"><div class="cab"><h2>Lo que investigamos</h2></div>
+ <div class="mesa"><div class="pila">
+  <button class="inf p0" type="button"><span class="dib"><svg class="pajaro" aria-hidden="true"></svg></span><span class="tit">Oír un bosque entero<small>Bioacústica</small></span></button>
+  <button class="inf p1" type="button"><span class="dib"><span class="pelo"></span></span><span class="tit">Ver lo que respiramos<small>Calidad del aire</small></span></button>
+  <button class="inf p2" type="button"><span class="dib"><span class="n3">3</span></span><span class="tit">El número que no obedece<small>Matemáticas</small></span></button>
+ </div><div><div class="lee" aria-live="polite"></div><div class="flechas"><button type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></div>
+</section>
+<section id="estudio" class="tarj"><a href="https://github.com/almost-normal-labs"><strong>Erick<br>Sandoval Flores</strong><svg class="arr" aria-hidden="true"><use href="#sale"/></svg><svg class="tintas" viewBox="-4 0 132 88" role="img" aria-label="Símbolo de Almost Normal Labs"><use href="#onda" fill="#2F4BFF"/><use class="rosa" href="#onda" fill="#FF5AA8"/><g clip-path="url(#co)"><use class="rosa" href="#onda" fill="#2F1AA8"/></g></svg><span>Diseño, desarrollo e investigación<br>Almost Normal Labs, México</span></a></section>
+===JS===
+{const T=[['¿Qué ave está cantando?',['mori. escucha una grabación y dice qué especie es, entre 11 377.','La probamos en cinco lugares que no conocía, uno por continente. En todos superó a los dos modelos abiertos sobre los que está construida.'],[['Leer el trabajo','https://github.com/almost-normal-labs/mori'],['Descargar el modelo','https://huggingface.co/almost-normal-labs/mori-v1-pocket-global']]],
+['¿Se puede medir bien con un sensor barato?',['Una partícula fina es 28 veces más delgada que un cabello. Los sensores de bajo costo la confunden con otras más grandes.','Estudiamos cómo distinguirla con la física de la luz.'],[]],
+['¿Y si una regla falla una sola vez?',['Una regla sobre los números primos, propuesta por Peter Bala, parecía cumplirse siempre.','Demostramos que se cumple del 5 en adelante y encontramos que en el 3 falla. Un programa revisó cada paso.'],[['Ver la demostración','https://github.com/erickxsan/bala-supercongruences'],['Leer el artículo','https://doi.org/10.5281/zenodo.25311736']]]];
+const I=$$('.inf'),L=$('.lee');let k=0;const pon=i=>{k=(i+3)%3;I.forEach((b,j)=>{b.className='inf p'+((j-k+3)%3)});L.replaceChildren();const[h,p,l]=T[k],e=(t,x,q=L)=>{const n=document.createElement(t);n.textContent=x;q.append(n);return n};e('h3',h);p.forEach(x=>e('p',x));const d=e('div','');d.className='ls';l.forEach(([x,u])=>{const a=e('a',x,d);a.className='e';a.href=u;a.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#sale"/></svg>')})};
+I.forEach((b,i)=>b.onclick=()=>{if(i===k){if(i===0)canta1($('.pajaro',b))}else pon(i)});const[a,b]=$$('.flechas button');a.onclick=()=>pon(k-1);b.onclick=()=>pon(k+1);pon(0);cabello($('.inf .pelo'));sigue($('.tarj .tintas'),$('#estudio'))}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><title>Índice elástico</title>
+<meta name="claude:search" content="Sitio de Almost Normal Labs hecho solo con letras: ocho nombres gigantes que ocupan toda la pantalla y se estiran como goma al pasar por ellos, con su color y su descripción. Blanco, negro y un color a la vez. Página de estudio, portafolio tipográfico.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../../favicon.svg">
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(fuentes/archivo.woff2) format('woff2')}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:#fff;color:#0B0B0B;font:500 18px/1.42 Archivo,Arial,sans-serif;display:flex;flex-direction:column;height:100dvh;min-height:640px;overflow-x:hidden;color-scheme:light;-webkit-font-smoothing:antialiased}
+p{margin:0}a{color:inherit}
+header{display:flex;justify-content:space-between;gap:20px;padding:14px clamp(14px,1.500vw,24px) 12px;font-weight:600;font-size:17px;letter-spacing:-.01em}header a{text-decoration:none}header a:hover{text-decoration:underline;text-underline-offset:4px}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+.f{flex:1 1 0;min-height:0;display:flex;flex-direction:column;border-top:2px solid #0B0B0B;cursor:pointer;transition:flex-grow .55s cubic-bezier(.3,.9,.2,1),background-color .25s,color .25s;overflow:hidden;position:relative}
+.f.on{flex-grow:var(--g,6.500);background:var(--c);color:var(--t,#0B0B0B);cursor:default}
+.f .b{flex:1;min-height:0;display:block;width:100%;border:0;background:none;color:inherit;padding:clamp(5px,.9vh,10px) clamp(14px,1.500vw,24px);cursor:inherit}.f .b:focus-visible{outline:4px solid #2F4BFF;outline-offset:-6px}
+.f svg{display:block;width:100%;height:100%;overflow:visible}
+.f .d{flex:none;height:0;overflow:hidden;transition:height .55s cubic-bezier(.3,.9,.2,1);visibility:hidden}.f.on .d{height:var(--h,120px);visibility:visible}
+.d>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:6px clamp(20px,3vw,48px);padding:4px clamp(14px,1.500vw,24px) 20px;font-size:clamp(18px,1.600vw,25px);line-height:1.28;letter-spacing:-.012em;font-weight:560}.d>div>:last-child{text-align:right}.d a{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(max-width:760px){.d>div{grid-template-columns:minmax(0,1fr);font-size:18px}.d>div>:last-child{text-align:left}.f.on{--g:4.200}header span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a href="#">Almost Normal Labs</a><span>Todo es normal, salvo una cosa</span><a href="https://github.com/almost-normal-labs">GitHub</a></header>
+<main></main>
+<script src="lib/datos.js"></script>
+<script>
+{
+const CO={hibi:['#19B58A'],zeni:['#F2B705'],mori:['#FF6FB5'],tomo:['#2F4BFF','#fff'],aire:['#8FD8F5'],primos:['#FF4F2E'],impostor:['#0B0B0B','#fff'],estudio:['#E4E1DA']};
+const M=document.querySelector('main'),F=[];
+COSAS.forEach((c,i)=>{const s=document.createElement('section');s.className='f';s.style.setProperty('--c',CO[c.k][0]);if(CO[c.k][1])s.style.setProperty('--t',CO[c.k][1]);
+ s.innerHTML=`<button class="b" type="button" aria-expanded="false" aria-label="${c.n}"><svg preserveAspectRatio="none" aria-hidden="true"><text font-family="Archivo,Arial" font-weight="800" font-size="200" style="font-stretch:125%" fill="currentColor">${c.n}</text></svg></button><div class="d"><div><p>${c.que}</p><p>${c.t}</p><p>${c.l?`<a href="${c.l[1]}">${c.l[0]}</a>`:c.k==='zeni'?'Muy pronto':''}</p></div></div>`;
+ M.append(s);F.push(s);s.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')abre(i)});const b=s.querySelector('.b');b.addEventListener('focus',()=>abre(i));s.addEventListener('click',()=>abre(i))});
+const abre=k=>F.forEach((f,i)=>{f.classList.toggle('on',i===k);f.firstChild.ariaExpanded=i===k});
+/* cada nombre se ajusta a su tinta exacta y luego se estira para llenar su renglón */
+const mide=()=>F.forEach((f,i)=>{const x=document.createElement('canvas').getContext('2d');x.font='800 200px Archivo';try{x.fontStretch='extra-expanded'}catch{}const t=f.querySelector('text'),m=x.measureText(COSAS[i].n),w=t.getComputedTextLength(),q=w/m.width,a=-m.actualBoundingBoxLeft*q,b=m.actualBoundingBoxRight*q;f.querySelector('svg').setAttribute('viewBox',`${a} ${-m.actualBoundingBoxAscent} ${b-a} ${m.actualBoundingBoxAscent+m.actualBoundingBoxDescent}`)});
+const alto=()=>F.forEach(f=>f.style.setProperty('--h',f.querySelector('.d>div').offsetHeight+'px'));
+document.fonts.load('800 200px Archivo').then(()=>{mide();alto();abre(0)});addEventListener('resize',alto);
+}
+</script></body></html>
