@@ -59,7 +59,7 @@ PRODUCTS = [
     dict(name='hibi.', area='Educación', lead='La gestión de tus clases, sin el ruido.',
          body='Alumnos, grupos, asistencia, calificaciones y pagos en un solo lugar para quienes dan clases por su cuenta. Funciona en la compu y en el teléfono, con tus datos cifrados.',
          link=('Probar hibi', 'https://usehibi.pages.dev/'), bg='var(--p)', fg='#FFFFFF', line='var(--bg)'),
-    dict(name='zen.', area='Finanzas personales', lead='Tu dinero, claro y en calma.',
+    dict(name='zeni', area='Finanzas personales', lead='Tu dinero, claro y en calma.',
          body='Seguimiento de gastos sin gráficas que griten ni alertas de pánico. Lo justo para saber cómo vas.',
          link=None, bg='var(--s)', fg='#17123F', line='#17123F'),
     dict(name='mori.', area='Naturaleza y bioacústica', lead='Escucha, identifica, documenta.',
@@ -77,7 +77,7 @@ PRINCIPLES = [('Calma antes que ruido', 'Apps que te ayudan a terminar y salir. 
               ('Abierto por defecto', 'Código, modelos y datos con licencias abiertas siempre que se pueda.'),
               ('Medido, no supuesto', 'Publicamos cifras y métodos. También lo que no funcionó.'),
               ('Hecho en México', 'Pensado para funcionar aquí: sin conexión, en teléfonos modestos y en español.')]
-MARQUEE = ['hibi.', 'zen.', 'mori.', 'bioacústica', 'atmósfera', 'matemáticas', 'ciencia abierta', 'hecho en México']
+MARQUEE = ['hibi.', 'zeni', 'mori.', 'bioacústica', 'atmósfera', 'matemáticas', 'ciencia abierta', 'hecho en México']
 
 # ------------------------------------------------------------------ página
 def build():

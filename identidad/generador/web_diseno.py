@@ -21,7 +21,7 @@ APPS = [
     dict(k='hibi', name='hibi.', area='Educación', lead='La gestión de tus clases, sin ruido.',
          body='Alumnos, asistencia, calificaciones y pagos en un solo lugar, para quienes dan clases por su cuenta.',
          link=('Probar hibi', 'https://usehibi.pages.dev/'), bg='#2F4BFF', fg='#FFFFFF', ac='var(--s)'),
-    dict(k='zen', name='zen.', area='Finanzas personales', lead='Tus finanzas, en calma.',
+    dict(k='zen', name='zeni', area='Finanzas personales', lead='Tus finanzas, en calma.',
          body='Una app para llevar tus finanzas personales con calma. Todavía no sale.',
          link=None, bg='var(--s)', fg='#17123F', ac='#FFFFFF'),
     dict(k='mori', name='mori.', area='Naturaleza y bioacústica', lead='Escucha, identifica, documenta.',
@@ -306,7 +306,7 @@ def a_imprenta():
     res = ''.join(f'''<article class="res"><div class="art"><svg class="rw" data-i="{i}" aria-hidden="true"></svg></div>
  <div><p class="tag">{tag}</p><h3>{esc(t)}</h3><p>{esc(d)}</p>{link(l, "") if l else ""}</div></article>''' for i, (tag, t, d, l) in enumerate(RES))
     lab = ''.join(f'<a href="{u}" rel="noopener"><h3>{esc(t)} ↗</h3><p>{esc(d)}</p></a>' for t, d, u in LAB)
-    body = head('ANL A Imprenta', 'Sitio del estudio Almost Normal Labs en versión Imprenta: portada con ondas risográficas que se imprimen en dos tintas, bandas de color para las apps hibi., zen. y mori., investigación abierta con cifras grandes y un símbolo cuya segunda tinta sigue al cursor. Página de estudio, portafolio, landing.', css) + f'''
+    body = head('ANL A Imprenta', 'Sitio del estudio Almost Normal Labs en versión Imprenta: portada con ondas risográficas que se imprimen en dos tintas, bandas de color para las apps hibi., zeni y mori., investigación abierta con cifras grandes y un símbolo cuya segunda tinta sigue al cursor. Página de estudio, portafolio, landing.', css) + f'''
 <section class="hero" aria-label="Portada"><svg id="heroW" aria-hidden="true"></svg>
  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
  <div class="hero-box"><h1>Herramientas tranquilas. Ciencia abierta.</h1><p>Somos un estudio independiente en México. {TAGLINE}</p>
@@ -498,7 +498,7 @@ def estructura(kind):
     strip_bg = '<svg id="stripW" aria-hidden="true"></svg>' if not night else '<canvas id="stripC" aria-hidden="true"></canvas>'
     name = 'A Estructura' if not night else 'B Estructura'
     search = ('Sitio del estudio Almost Normal Labs ordenado como una landing clásica: portada partida con texto y un instrumento visual con canales, '
-              'tres tarjetas de apps (hibi., zen., mori.), filas de investigación con gráfico, tema, texto y enlace, el estudio y una franja de patrón. '
+              'tres tarjetas de apps (hibi., zeni, mori.), filas de investigación con gráfico, tema, texto y enlace, el estudio y una franja de patrón. '
               + ('Estilo Imprenta: ondas risográficas en dos tintas.' if not night else 'Estilo Frecuencia, de noche: ondas, espectrograma, partículas y triángulo de Pascal animados.'))
     body = head(f'ANL {name}', search, SPLIT_CSS, night=night) + hero + f'''
 <section class="band" id="aplicaciones"><div class="wrap"><h2>Aplicaciones</h2><div class="cards">{cards}</div></div></section>

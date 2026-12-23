@@ -2,7 +2,7 @@
 
 # Almost Normal Labs
 
-Estudio independiente en México: apps tranquilas (hibi., zen., mori.) e investigación abierta.
+Estudio independiente en México: apps tranquilas (hibi., zeni, mori.) e investigación abierta.
 
 ## Identidad · «Doble tinta»
 
