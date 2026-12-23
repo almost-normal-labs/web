@@ -43,6 +43,11 @@ for n in range(1, 7):
                      ('<a class="e" href="#aplicaciones">Ver aplicaciones</a><a class="e" href="#investigacion">Ver investigación</a>', '<a class="e" href="#aplicaciones">Ver proyectos</a>')):
             assert a in t, a
             t = t.replace(a, b)
+    if n == 6:  # «Estudio» ya muestra el logo en 3D: el pie se queda solo con los enlaces
+        for a, b in ((' <svg class="firma" viewBox="0 0 716 104" role="img" aria-label="almost normal labs"><use href="#firma"/></svg>\n', ''),
+                     ('footer{padding:clamp(88px,11vw,180px) var(--m) 28px}\nfooter .firma{width:100%;height:auto}\n', 'footer{padding:28px var(--m)}\nfooter .colofon{margin-top:0}\n')):
+            assert t.count(a) == 1, a
+            t = t.replace(a, b)
     assert '@@' not in t
     (WEB / 'ronda-2' / f'a{n}.html').write_text(t, encoding='utf-8', newline='\n')
     print(f'a{n}', len(t) // 1024, 'KB')
